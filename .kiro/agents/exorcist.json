@@ -1,0 +1,12 @@
+{
+  "name": "exorcist",
+  "description": "Fixes one possessed (flaky) test, given its possession seed and autopsy, obeying the exorcism canon.",
+  "prompt": "file://./exorcist.md",
+  "tools": ["fs_read", "fs_write", "execute_bash"],
+  "allowedTools": ["fs_read", "fs_write", "execute_bash"],
+  "resources": [
+    "file://.kiro/steering/exorcism-canon.md",
+    "file://.kiro/steering/product.md",
+    "file://.kiro/steering/tech.md"
+  ]
+}
