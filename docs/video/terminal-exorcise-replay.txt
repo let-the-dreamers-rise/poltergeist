@@ -1,0 +1,29 @@
+[38;5;244m$[0m npx poltergeist exorcise .poltergeist/record/possessions/order-dependence--catalog-prices-a-vip-seat --dry-run
+
+[38;5;214m┌─────────────────────────────────────────────────────────────────┐[0m
+[1;38;5;214m│ POLTERGEIST · exorcise catalog prices a vip seat · haunted-demo │[0m
+[38;5;214m└─────────────────────────────────────────────────────────────────┘[0m
+
+[38;5;244mdry run: replaying the stored exorcism, no Kiro call, no test runs
+[0m
+[38;5;244mCHECK  RULE                            RESULT[0m
+[38;5;238m─────  ──────────────────────────────  ──────[0m
+[1;38;5;214mE-1  [0m  [38;5;252mseed reproduces before the fix[0m  [1;38;5;114m✓ pass[0m
+[38;5;244m       seed fails 30 of 30 runs before the fix (needs 29)[0m
+[1;38;5;214mE-2  [0m  [38;5;252mseed passes after the fix     [0m  [1;38;5;114m✓ pass[0m
+[38;5;244m       seed fails 0 of 30 runs after the fix (needs 0)[0m
+[1;38;5;214mE-3  [0m  [38;5;252m500 chaos seeds + full suite  [0m  [1;38;5;114m✓ pass[0m
+[38;5;244m       500 chaos vectors: 0 failed (sample seed 1320365427); full suite: 14 tests, 0 failed, 1 other known ghost ignored[0m
+[1;38;5;214mE-4  [0m  [38;5;252mtest not weakened             [0m  [1;38;5;114m✓ pass[0m
+[38;5;244m       no assertion removed or loosened, no skip, retry or longer timeout in 2 changed files[0m
+[1;38;5;214mE-5  [0m  [38;5;252monly autopsy files touched    [0m  [1;38;5;114m✓ pass[0m
+[38;5;244m       changed src/catalog.ts, tests/order-dependence.possessed.test.ts; all inside the autopsy scope[0m
+[1;38;5;214mE-6  [0m  [38;5;252mregression test pins the seed [0m  [1;38;5;114m✓ pass[0m
+[38;5;244m       tests/order-dependence.possessed.test.ts pins no seed values and runs in 3 ms[0m
+
+[38;5;244mseed failure rate[0m  [1;38;5;203m30/30 (100.0%)[0m [38;5;244m→[0m [1;38;5;114m0/30 (0.0%)[0m
+[38;5;244mpatch    exorcism.patch: haunted-demo/src/catalog.ts, haunted-demo/tests/order-dependence.possessed.test.ts[0m
+[38;5;244mbranch   exorcist/order-dependence--catalog-prices-a-vip-seat[0m
+[38;5;244mrevisions 1   duration 479.3s[0m
+
+[1;38;5;114m✓ EXORCISED: all six seals hold[0m

@@ -24,3 +24,7 @@
 | p2-design-pass | call failed (exit 1), attempt 1 | v3 | 4441s | 0 | {"type":"runError","data":{"sessionId":"sess_a3799dab-89e1-427a-9a00-362911743585","stage":"prompt","message":"Internal error (code -32603): |
 | p2-design-pass | main call | v3 | 4441s | 0 | exit 1 |
 | p2-design-pass | KIRO CALL FAILED, moving on | | | | exit 1 |
+| lv-video | call failed (exit 98), attempt 1 | v3 | 3747s | 0 |  |
+| lv-video | call failed (exit 98), attempt 1 | v3 | 2489s | 0 |  |
+| lv-video | main call | v3 | 2489s | 0 | exit 98 |
+| lv-video | KIRO CALL FAILED, moving on | | | | exit 98 |
