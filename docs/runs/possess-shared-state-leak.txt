@@ -1,25 +1,25 @@
-﻿ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
-Γöé POLTERGEIST ┬╖ possess starts empty ┬╖ haunted-demo Γöé
-ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+┌───────────────────────────────────────────────────┐
+│ POLTERGEIST · possess starts empty · haunted-demo │
+└───────────────────────────────────────────────────┘
 
 searching the chaos space with fast-check (seed 1, up to 60 probes)
 
-  Γ£ù found   probe  3  seed=99983 randomSeed=99997 shuffleOrder=true timerJitterMs=9 clockOffsetMs=17553377
-  Γåô shrunk  probe  5  randomSeed 99997 ΓåÆ 0
-  Γåô shrunk  probe  7  drop shuffleOrder
-  Γåô shrunk  probe  8  seed 99983 ΓåÆ 0
-  Γåô shrunk  probe  9  drop timerJitterMs
-  Γåô shrunk  probe 10  drop clockOffsetMs
+  ✗ found   probe  3  seed=99983 randomSeed=99997 shuffleOrder=true timerJitterMs=9 clockOffsetMs=17553377
+  ↓ shrunk  probe  5  randomSeed 99997 → 0
+  ↓ shrunk  probe  7  drop shuffleOrder
+  ↓ shrunk  probe  8  seed 99983 → 0
+  ↓ shrunk  probe  9  drop timerJitterMs
+  ↓ shrunk  probe 10  drop clockOffsetMs
 
 confirming the seed 30 times, then comparing with the original runs
 
-before  ΓûêΓûêΓÿáΓûêΓÿáΓÿáΓÿáΓûêΓûêΓÿáΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓÿáΓûêΓûêΓÿáΓÿáΓûêΓÿáΓûêΓÿáΓÿáΓûêΓÿáΓÿá  13 in 30 random chaos: the ghost
-after   ΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿá  30 in 30 possession seed: the bug
+before  ██☠█☠☠☠██☠███████☠██☠☠█☠█☠☠█☠☠  13 in 30 random chaos: the ghost
+after   ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠  30 in 30 possession seed: the bug
 
 possession seed  seed=0 randomSeed=0
 failure          expected 2 to be +0 // Object.is equality
 
-Γ£ù POSSESSED: the seed fails 30 of 30 runs (E-1 met)
+✗ POSSESSED: the seed fails 30 of 30 runs (E-1 met)
 
 wrote .poltergeist\possessions\shared-state-leak--shared-cart-starts-empty\possession.json
 wrote .poltergeist\possessions\shared-state-leak--shared-cart-starts-empty\autopsy.md

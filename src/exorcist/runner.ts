@@ -32,10 +32,25 @@ async function commitAll(tree: string, message: string): Promise<void> {
   await git(tree, [...identity, "commit", "-m", message]);
 }
 
-/** Writes the patch and the record next to possession.json, and returns the record. */
+/** Writes the patch and the record next to possession.json. */
 function writeOutputs(dir: string, patch: string, record: ExorcismRecord): void {
   writeFileSync(path.join(dir, PATCH_FILE), patch);
   writeFileSync(path.join(dir, RECORD_FILE), JSON.stringify(record, null, 2) + "\n");
+}
+
+/** Commits the accepted fix on its branch, then writes exorcism.patch and exorcism.json next to possession.json. */
+async function seal(tree: string, base: string, dir: string, fullName: string, record: ExorcismRecord): Promise<ExorcismRecord> {
+  await commitAll(tree, `exorcise: ${fullName}`);
+  writeOutputs(dir, await git(tree, ["diff", "--no-color", base, "HEAD"]), record);
+  return record;
+}
+
+function recordOf(report: VerifyReport, run: { slug: string; branch: string; revisions: number; durationMs: number }): ExorcismRecord {
+  return {
+    version: 1, possession: run.slug, branch: run.branch, revisions: run.revisions, checks: report.checks,
+    before: report.before, after: report.after, durationMs: run.durationMs,
+    patch: PATCH_FILE, createdAt: new Date().toISOString(),
+  };
 }
 
 /**
@@ -81,14 +96,7 @@ export async function exorcise(opts: ExorciseOptions): Promise<Exorcism> {
       const report: VerifyReport = await verifyFix({ possession, autopsy, workdir, base }, { ...opts.verify, baseline });
       for (const c of report.checks) log(`${c.id} ${c.pass ? "pass" : "FAIL"}: ${c.evidence}`);
       if (report.passed) {
-        await commitAll(tree, `exorcise: ${possession.target.fullName}`);
-        const patch = await git(tree, ["diff", "--no-color", base, "HEAD"]);
-        const record: ExorcismRecord = {
-          version: 1, possession: slug, branch, revisions: attempt, checks: report.checks,
-          before: report.before, after: report.after, durationMs: Date.now() - started,
-          patch: PATCH_FILE, createdAt: new Date().toISOString(),
-        };
-        writeOutputs(dir, patch, record);
+        const record = await seal(tree, base, dir, possession.target.fullName, recordOf(report, { slug, branch, revisions: attempt, durationMs: Date.now() - started }));
         kept = true;
         return { exorcised: true, record };
       }

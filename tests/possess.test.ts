@@ -132,8 +132,9 @@ describe("possess finds and shrinks the planted ghosts", () => {
     return possession;
   }
 
-  it.concurrent("time of day: only the clock shift remains", () =>
-    expectPossession("tests/time-of-day.test.ts", "offers a valid next slot", ["clockOffsetMs"], "tod").then((p) => {
+  // Between 23:00 and 23:59 local time the real clock already breaks the test, so the shrink rightly drops the clock shift too.
+  it.concurrent("time of day: only the clock shift remains (nothing, during the 23rd hour)", () =>
+    expectPossession("tests/time-of-day.test.ts", "offers a valid next slot", new Date().getHours() === 23 ? [] : ["clockOffsetMs"], "tod").then((p) => {
       expect(p.failure.message).toContain("24");
     }), 600_000);
 

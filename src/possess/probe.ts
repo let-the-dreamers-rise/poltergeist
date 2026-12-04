@@ -1,3 +1,4 @@
+import path from "node:path";
 import { runUnderChaos, type ChaosVector, type TestOutcome } from "../chaos/index.js";
 import type { Target } from "./types.js";
 
@@ -21,10 +22,14 @@ export function anchorClock(vector: ChaosVector, createdAt: number, now = Date.n
   return { ...vector, clockOffsetMs: vector.clockOffsetMs - (now - createdAt) };
 }
 
-/** Strips a leading `<root>/` so users can pass paths from either the repo root or the project root. */
+/**
+ * The test file as a forward-slash path relative to the project root. Accepts a path relative to
+ * the project root, relative to the current folder (`<root>/tests/x.ts`), or absolute.
+ */
 export function normalizeFile(file: string, root: string): string {
-  const f = file.replace(/\\/g, "/").replace(/^\.\//, "");
-  const r = root.replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, "");
+  const slashes = (s: string) => s.replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, "");
+  const f = path.isAbsolute(file) ? slashes(path.relative(path.resolve(root), file)) : slashes(file);
+  const r = slashes(root);
   return f.startsWith(`${r}/`) ? f.slice(r.length + 1) : f;
 }
 
@@ -47,8 +52,8 @@ export function findOutcome(tests: TestOutcome[], target: Target): TestOutcome {
  * Runs the whole test file under `vector` and reports the target test only.
  * The file runs in full (no -t filter) so order-dependent tests see their neighbours.
  */
-export async function probe(target: Target, vector: ChaosVector, createdAt: number): Promise<Probe & { fullName: string }> {
-  const run = await runUnderChaos(target.file, undefined, anchorClock(vector, createdAt), { root: target.root, pool: "threads" });
+export async function probe(target: Target, vector: ChaosVector, createdAt: number, urgent = false): Promise<Probe & { fullName: string }> {
+  const run = await runUnderChaos(target.file, undefined, anchorClock(vector, createdAt), { root: target.root, pool: "threads", urgent });
   const outcome = findOutcome(run.tests, target);
   return { failed: outcome.status === "failed", message: outcome.message, fullName: outcome.name };
 }

@@ -5,15 +5,16 @@ import { runUnderChaos, type ChaosVector } from "../chaos/index.js";
 import { MAX_CONCURRENT_RUNS } from "../chaos/limiter.js";
 import { chaosVectorArbitrary } from "../possess/arbitrary.js";
 import { confirm, probe } from "../possess/probe.js";
+import { E1_RUNS, minFailuresForE1 } from "../possess/search.js";
 import type { Possession, Target } from "../possess/types.js";
+import { readJsonFile } from "../util.js";
 import { parseDiff, type FileDiff } from "./diff.js";
 import { addWorktree, diffSince, linkNodeModules, projectPrefix, removeWorktree, repoRoot, showAtRef } from "./git.js";
 import { allowedFiles, autopsyFiles, outOfScope, POSSESSED_TEST } from "./scope.js";
 import type { CheckId, CheckResult, RateCheck, VerifyReport } from "./types.js";
 import { findWeakening } from "./weaken.js";
 
-export const E1_MIN_FAILURES = 29;
-export const SEED_RUNS = 30;
+export const SEED_RUNS = E1_RUNS;
 export const CHAOS_RUNS = 500;
 export const REGRESSION_TEST_BUDGET_MS = 2000;
 
@@ -28,7 +29,7 @@ const message = (err: unknown) => (err instanceof Error ? err.message : String(e
 export async function checkE1(p: Possession, target: Target, runs = SEED_RUNS, onRun?: (done: number, total: number) => void): Promise<RateCheck> {
   try {
     const c = await confirm(target, p.vector, p.createdAt, runs, undefined, onRun);
-    const need = Math.ceil((E1_MIN_FAILURES / SEED_RUNS) * runs);
+    const need = minFailuresForE1(runs);
     return rateCheck("E-1", c.failures >= need, c.failures, c.runs, `seed fails ${c.failures} of ${c.runs} runs before the fix (needs ${need})`);
   } catch (err) {
     return rateCheck("E-1", false, 0, runs, `could not replay the seed on the unfixed tree: ${message(err)}`);
@@ -210,10 +211,8 @@ export async function verifyFix(ctx: VerifyContext, opts: VerifyOptions = {}): P
 }
 
 export function loadPossession(dir: string): { possession: Possession; autopsy: string } {
-  const read = (name: string) => {
-    const file = path.join(dir, name);
-    if (!existsSync(file)) throw new Error(`${file} not found. Pass a possession directory such as .poltergeist/possessions/<slug>.`);
-    return readFileSync(file, "utf8");
-  };
-  return { possession: JSON.parse(read("possession.json")) as Possession, autopsy: read("autopsy.md") };
+  const hint = "Pass a possession directory such as .poltergeist/possessions/<slug>.";
+  const autopsyFile = path.join(dir, "autopsy.md");
+  if (!existsSync(autopsyFile)) throw new Error(`${autopsyFile} not found. ${hint}`);
+  return { possession: readJsonFile<Possession>(path.join(dir, "possession.json"), hint), autopsy: readFileSync(autopsyFile, "utf8") };
 }

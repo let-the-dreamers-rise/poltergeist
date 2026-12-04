@@ -1,23 +1,19 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import type { ChaosVector } from "../chaos/index.js";
 import { colorEnabled, C, fg } from "../scan/render.js";
 import { scan, type ScanResult, type ScanTest } from "../scan/scan.js";
+import { intFlag, readJsonFile, requireDirectory, storablePath } from "../util.js";
 import { confirm, normalizeFile } from "./probe.js";
 import { possess, POSSESSIONS_DIR } from "./possess.js";
+import { minFailuresForE1 } from "./search.js";
 import { renderHeader, renderPossession, renderStep, renderStrips, renderVerdict, strip } from "./render.js";
 import type { Possession, Target } from "./types.js";
 
 export const POSSESS_USAGE = `Usage: poltergeist possess (--file <test file> -t <test name> | --from-scan) [--root haunted-demo] [--seed 1] [--max-probes 60]`;
 export const REPLAY_USAGE = `Usage: poltergeist replay <possession.json> [--runs 30]`;
 export const DEFAULT_SCAN = path.join(".poltergeist", "scan.json");
-
-const int = (flag: string, raw: string, min: number) => {
-  const n = Number(raw);
-  if (!Number.isInteger(n) || n < min) throw new Error(`--${flag} must be an integer >= ${min}, got "${raw}"`);
-  return n;
-};
 
 export function parsePossessArgs(argv: string[]) {
   const { values } = parseArgs({
@@ -38,13 +34,12 @@ export function parsePossessArgs(argv: string[]) {
   }
   return {
     root: values.root, file: values.file, testName: values.t, fromScan: values["from-scan"]!, scanPath: values.scan!,
-    fastCheckSeed: int("seed", values.seed!, 0), maxProbes: int("max-probes", values["max-probes"]!, 1), out: values.out!,
+    fastCheckSeed: intFlag("seed", values.seed!, 0), maxProbes: intFlag("max-probes", values["max-probes"]!, 1), out: values.out!,
   };
 }
 
 export function readScan(scanPath: string): ScanResult {
-  if (!existsSync(scanPath)) throw new Error(`${scanPath} not found. Run "poltergeist scan" first, or pass --file and -t.`);
-  return JSON.parse(readFileSync(scanPath, "utf8")) as ScanResult;
+  return readJsonFile<ScanResult>(scanPath, `Run "poltergeist scan" first, or pass --file and -t.`);
 }
 
 /** The most haunted test: scan results are sorted with HAUNTED first, then by failure rate. */
@@ -76,12 +71,9 @@ function progress(label: string) {
 }
 const clearProgress = () => { if (process.stderr.isTTY) process.stderr.write("\r\x1b[K"); };
 
-export async function possessCommand(argv: string[]): Promise<number> {
-  const o = parsePossessArgs(argv);
-  const style = { color: colorEnabled() };
-  let root = o.root;
-  let file = o.file;
-  let name = o.testName;
+/** The test to possess, from --file/-t or from the most haunted test in scan.json. */
+function resolveTarget(o: ReturnType<typeof parsePossessArgs>): Target {
+  let { root, file, testName: name } = o;
   if (o.fromScan) {
     const scanned = readScan(o.scanPath);
     const top = mostHaunted(scanned);
@@ -89,10 +81,17 @@ export async function possessCommand(argv: string[]): Promise<number> {
     file = top.file;
     name = top.name;
   }
-  root ??= "haunted-demo";
-  const target: Target = { root, file: normalizeFile(file!, root), name: name! };
+  root = storablePath(root ?? "haunted-demo");
+  requireDirectory(root, "--root");
+  return { root, file: normalizeFile(file!, root), name: name! };
+}
 
-  console.log(renderHeader("possess", target.name, root, style));
+export async function possessCommand(argv: string[]): Promise<number> {
+  const o = parsePossessArgs(argv);
+  const style = { color: colorEnabled() };
+  const target = resolveTarget(o);
+
+  console.log(renderHeader("possess", target.name, target.root, style));
   console.log(fg(style, C.mute, `\nsearching the chaos space with fast-check (seed ${o.fastCheckSeed}, up to ${o.maxProbes} probes)\n`));
   let prev: ChaosVector | undefined;
   const { possession: p, result, written } = await possess({
@@ -118,9 +117,8 @@ export async function replayPossessionCommand(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { runs: { type: "string", default: "30" } } });
   const file = positionals[0];
   if (!file) throw new Error(REPLAY_USAGE);
-  if (!existsSync(file)) throw new Error(`${file} not found.\n${REPLAY_USAGE}`);
-  const p = JSON.parse(readFileSync(file, "utf8")) as Possession;
-  const runs = int("runs", values.runs!, 1);
+  const p = readJsonFile<Possession>(file, REPLAY_USAGE);
+  const runs = intFlag("runs", values.runs!, 1);
   const style = { color: colorEnabled() };
 
   console.log(renderHeader("replay", p.target.fullName, p.target.root, style));
@@ -128,7 +126,7 @@ export async function replayPossessionCommand(argv: string[]): Promise<number> {
   const c = await confirm(p.target, p.vector, p.createdAt, runs, undefined, progress("replaying"));
   clearProgress();
   console.log(`${fg(style, C.mute, "replay")}  ${strip(c.cells, style)}  ${fg(style, C.haunt, `${c.failures} in ${c.runs}`, true)}`);
-  const holds = c.failures >= Math.ceil((29 / 30) * runs);
+  const holds = c.failures >= minFailuresForE1(runs);
   console.log(`\n${holds
     ? fg(style, C.haunt, `✗ POSSESSED: the seed still fails ${c.failures} of ${c.runs} runs`, true)
     : fg(style, C.calm, `✓ EXORCISED: the seed fails only ${c.failures} of ${c.runs} runs`, true)}`);

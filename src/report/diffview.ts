@@ -17,6 +17,13 @@ export interface DiffFile {
   rows: DiffRow[];
 }
 
+/** First old and new line numbers of a hunk, from its `@@ -a,b +c,d @@` header. */
+function hunkStart(header: string, file: string): [number, number] {
+  const m = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(header);
+  if (!m) throw new Error(`Cannot read the hunk header "${header}" in the patch for ${file}.`);
+  return [Number(m[1]), Number(m[2])];
+}
+
 /** Parses a unified diff (`git diff` output) into per-file split-view rows. */
 export function splitDiff(patch: string): DiffFile[] {
   const files: DiffFile[] = [];
@@ -49,10 +56,7 @@ export function splitDiff(patch: string): DiffFile[] {
       file.status = "deleted";
     } else if (line.startsWith("@@")) {
       flush();
-      const m = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
-      if (!m) throw new Error(`Cannot read the hunk header "${line}" in the patch for ${file.path}.`);
-      oldNo = Number(m[1]);
-      newNo = Number(m[2]);
+      [oldNo, newNo] = hunkStart(line, file.path);
       inHunk = true;
       file.rows.push({ kind: "hunk", header: line });
     } else if (inHunk && line.startsWith("-")) {

@@ -43,3 +43,67 @@ Open items: footer links (GitHub, Kiro Power, write-up, video) render as plain t
 4. Still weak, not fixed: the ghost reads as a soft pyramid, not a hooded figure; the hero has a lot of empty space above the headline at 1440; the "replay séance" button floats alone at the bottom right; the footer links are plain text until URLs exist.
 
 Gate after the fixes: hero FPS 34 (site 1440, software rendering) and 60 (390); console errors 0; contrast failures 0; horizontal overflow 0; external requests 0.
+
+## Phase 2, step 5: production hardening and a fresh-eyes review
+
+### Review of `src/` (strict senior reviewer, every file read)
+
+| # | Kind | Where | Problem | Fix |
+|---|---|---|---|---|
+| 1 | Performance | `chaos/runner.ts` | Every run (scan, probe, confirmation, E-3 seed) started a new Vitest process: 5 to 10 s each on this laptop, about 1 s of it the test. `poltergeist demo` took 190 s. | `chaos/pool.ts` + `chaos/engine.ts`: up to 4 child processes, each holding a warm Vitest (Node API) and running about one test file per second. Each run still gets fresh worker threads, so module state is as fresh as in a new process. `POLTERGEIST_ENGINE=process` restores the old path; the engine falls back to it on its own when the project's Vitest has no usable Node API. Runs with `-t` and runs without a vector (E-3 full suite, E-6) still use a fresh process. |
+| 2 | Bug (found while building 1) | `chaos/engine.ts` | A warm Vite server never sees edits (`watch: false`), so E-2 after an exorcist fix would have run the unfixed code. | Before each run, files whose mtime changed since the last run are invalidated. Test: `tests/engine.test.ts` edits a file between runs. |
+| 3 | Bug (found while building 1) | `chaos/engine.ts` | Vitest's state keeps every earlier result, so a run returned stale tests from earlier runs ("matches 2 tests"). | `state.clearFiles` before each run. Test: a single-file run after a full-suite run on the same instance. |
+| 4 | Missing validation | `scan`, `possess`, `demo`, `exorcise`, `replay` | Integer flags were parsed by four copies of the same lambda. `Number("")` is 0, so `--seed ""` passed silently. | One `intFlag` in `src/util.ts`; blank values rejected. |
+| 5 | Missing validation | `--root` | A typo in `--root` surfaced as "vitest not found" or "No tests found". | `--root "x" not found (looked in ...)`, and the same check in `runUnderChaos`. |
+| 6 | Unclear errors | `cli.ts` | Unknown flags printed Node's bare `ERR_PARSE_ARGS` message; no `--help` or `--version`. | The command's usage line is appended; `--help`, `-h`, `<command> --help`, `--version` added. |
+| 7 | Unclear errors | `possess/command.ts`, `exorcist/verify.ts`, `report/data.ts` | `possession.json` and `scan.json` were read with a bare `JSON.parse`: a damaged file gave `Unexpected token` with no file name. | `readJsonFile` names the file and gives a hint. |
+| 8 | Unclear errors | `chaos/types.ts`, `chaos/runner.ts` | Bad `POLTERGEIST_CHAOS` JSON threw a raw `SyntaxError`; "vitest not found" and "vitest produced no JSON report" named no folder and no next step. | Messages name the variable or folder and the command to run. |
+| 9 | Duplication | `possess/search.ts`, `exorcist/verify.ts`, `possess/command.ts` | The E-1 threshold (29 of 30, scaled) was computed in three places, with two `E1_MIN_FAILURES` constants. | One `minFailuresForE1`. |
+| 10 | Windows paths | `possess/probe.ts` | `normalizeFile` ignored absolute paths, so `--file C:\...\tests\x.test.ts` never matched a test. | Absolute paths are made relative to the root. |
+| 11 | Local paths in records | `scan`, `possess` | The root was stored as given. `demo` passes an absolute path when it falls back to the packaged copy, so `scan.json` and `possession.json` carried the absolute path of the user's profile folder. | `storablePath` stores repo-relative, forward-slash paths for anything under the working folder. |
+| 12 | Local paths in docs | `docs/runs/*.txt` | Three exorcism logs held the local temp worktree path and `demo.txt` held a `file:///` URL into the user's profile folder. The files were also mojibake (UTF-8 read as code page 437, saved as UTF-16). | Re-encoded to UTF-8; the paths are now `<tmp>/poltergeist-wt-*/tree` and `report/index.html`. `tests/hygiene.test.ts` fails on any user-profile path in docs, records, pages, power, `.kiro` or the demo. |
+| 13 | Bug | `scan/render.ts` | `FORCE_COLOR=0` turned colour on. | `0` now means off. |
+| 14 | Dead code | `report/html.ts`, `possess/search.ts` | `scriptJson`, `idOf` and `RUNS_PER_ATTEMPT` were never used. | Removed. |
+| 15 | Functions over 50 lines | `installChaos` (81), `searchPossession` (58), `exorcise` (56), `splitDiff` (51) | Hard to read in one screen. | Split into `shiftedDate`, `installTimerJitter`, `installFetchLatency`; `findVector`; `seal`, `recordOf`; `hunkStart`. No function in `src/` is over 50 lines; no file is over 400. |
+| 16 | Stale docs | `README.md` | Said the replayed exorcism was a hand-written fixture and listed "unseeded random" as exorcised. The three bundled exorcisms are real Kiro runs (order dependence, time of day, timer race). | Corrected. |
+
+Not changed, noted: `confirm` asks for 10 concurrent runs while the shared limiter allows 8 (harmless, the limiter wins). Exorcist worktrees are temp folders; an engine process keeps a warm Vitest for each until the command ends.
+
+New self-tests: `tests/hardening.test.ts` (flags, JSON files, `--root`, paths, colour, CLI help/version/unknown flag), `tests/engine.test.ts` (engine and fresh process agree; edits are seen; no stale results), `tests/hygiene.test.ts` (MIT license, `.kiro/` not ignored, no local paths).
+
+### Probe priority (found while timing the demo)
+
+| # | Kind | Where | Problem | Fix |
+|---|---|---|---|---|
+| 17 | Performance bug | `possess/search.ts`, `chaos/limiter.ts`, `chaos/pool.ts` | The probe fast-check was waiting on could sit behind up to 7 speculative probes that were no longer needed, so each shrink step took 5 to 13 s. | Speculation is capped at the number of engine processes; a probe someone waits on starts at once and goes to the front of the limiter and pool queues (`urgent`). Possess time per flake fell from 27 to 93 s to 6.5 to 12.2 s. Test: `tests/limiter.test.ts`. |
+
+### Fresh-clone test
+
+The tracked and untracked files (no `node_modules`, no `.poltergeist`) were copied to a temp folder.
+
+- `npm install`: the first attempt failed with `EUNKNOWN -4094` opening a file in the npm cache (the antivirus holding it); the retry passed, 47 packages in 49 s. Not a POLTERGEIST problem.
+- `npx tsc --noEmit`: clean.
+- `npm test`: 12 files, 127 tests, all pass in 146 s. The copy is not a git repository, and no test needs one.
+- `npx poltergeist demo`: 38.9 s on the first run (cold `tsx` cache).
+
+### `npm pack --dry-run` and the bin
+
+115 files, 164 KB packed: `bin/`, `src/` (with fonts and assets), `power/`, `haunted-demo/` (app, tests, config, FLAKES.md), `report/demo-data/`, `LICENSE`, `README.md`, `package.json`. No tests, scripts, docs, `.kiro/`, `.poltergeist/` or `node_modules/`. The tarball installed into an empty project; there `npx poltergeist --version` prints `0.1.0` and `npx poltergeist demo` runs on the packaged `haunted-demo` in 37.2 s and stores the root as `node_modules/poltergeist/haunted-demo`, not as an absolute path.
+
+### `poltergeist demo` timing
+
+| Version | Time |
+|---|---|
+| before this step (one Vitest process per run) | 190 s (63 s when it was first measured, on a less loaded machine) |
+| warm engine pool | 56 to 60 s |
+| plus probe priority | 28.6 s (`node bin/poltergeist.mjs demo`), 32.0 s (`npx poltergeist demo`) |
+
+`npm test` went from 793 s to 120 s for the same reason. Full acceptance numbers are in `DONE.md`.
+
+### Repository hygiene
+
+`LICENSE` is MIT and `package.json` says so. `.gitignore` ignores `node_modules/`, `.poltergeist/`, `dist/`, `*.log` and `haunted-demo/.vitest/`; `.kiro/` is tracked. A scan of every tracked text file found no secrets (no keys, tokens or private keys). The only user-profile paths were the four `docs/runs` logs, fixed above. `tests/hygiene.test.ts` keeps it that way.
+
+A self-test flake found during the final run: `tests/possess.test.ts` expected the time-of-day possession to keep `clockOffsetMs`. The final run started at 23:00 local time, when the real clock alone breaks `nextSlot`, so the shrinker correctly dropped the clock shift. The test now expects no perturbation during the 23rd hour.
+
+Open item seen in the last `npx poltergeist demo` (41.4 s, run at 23:xx): when the real clock already breaks a test, the shrinker drops `clockOffsetMs`, so the possession seed (`seed=0 randomSeed=0`) reproduces 30/30 only during that hour. A seed that should hold at any time of day would need the clock pinned instead of dropped. Not fixed in this step.

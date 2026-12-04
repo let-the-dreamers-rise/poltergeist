@@ -8,6 +8,7 @@ import { slugify } from "../possess/possess.js";
 import { reportCommand } from "../report/command.js";
 import { DEMO_DIR } from "../report/data.js";
 import { scanCommand } from "../scan/command.js";
+import { intFlag } from "../util.js";
 import { C, colorEnabled, fg } from "../scan/render.js";
 import type { ScanResult, ScanTest } from "../scan/scan.js";
 
@@ -48,8 +49,7 @@ function step(n: number, title: string): void {
 /** scan -> possess -> exorcise --dry-run -> report, on haunted-demo, with no Kiro call. */
 export async function demoCommand(argv: string[]): Promise<number> {
   const { values } = parseArgs({ args: argv, options: { runs: { type: "string", default: "12" } } });
-  const runs = Number(values.runs);
-  if (!Number.isInteger(runs) || runs < 1) throw new Error(`--runs must be an integer >= 1, got "${values.runs}"\n${DEMO_USAGE}`);
+  const runs = intFlag("runs", values.runs!, 1);
   const style = { color: colorEnabled() };
   const root = demoRoot();
   rmSync(STATE, { recursive: true, force: true });

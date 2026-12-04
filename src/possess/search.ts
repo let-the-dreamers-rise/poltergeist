@@ -1,15 +1,22 @@
 import fc from "fast-check";
-import os from "node:os";
 import type { ChaosVector } from "../chaos/index.js";
+import { POOL_SIZE } from "../chaos/pool.js";
 import { chaosVectorArbitrary } from "./arbitrary.js";
 import { confirm, probe, type Confirmation, type Probe } from "./probe.js";
 import type { Target } from "./types.js";
 
+/** Canon E-1: the seed must fail at least 29 of 30 runs. */
 export const E1_MIN_FAILURES = 29;
+export const E1_RUNS = 30;
+
+/** Failures needed out of `runs` to meet E-1, scaled from 29 of 30. */
+export const minFailuresForE1 = (runs: number): number => Math.ceil((E1_MIN_FAILURES / E1_RUNS) * runs);
 const ATTEMPTS = 3;
-const RUNS_PER_ATTEMPT = 30;
-/** Concurrent speculative probes. One probe is a whole Vitest start-up, so overlapping them cuts the wall time. */
-const SPECULATION = Math.max(2, Math.min(8, os.cpus().length >> 1));
+/**
+ * Concurrent speculative probes: as many as there are engine processes. More would queue in front of
+ * the probe fast-check asks for next and delay it.
+ */
+const SPECULATION = Math.max(2, POOL_SIZE);
 const OPTIONAL_KEYS = ["shuffleOrder", "timerJitterMs", "clockOffsetMs", "fetchLatencyMs"] as const;
 
 export interface SearchOptions {
@@ -55,16 +62,22 @@ export function shrinkNeighbours(v: ChaosVector): ChaosVector[] {
 /** Caches probe results by vector, and lets callers start probes ahead of time without blocking. */
 class Prober {
   private readonly cache = new Map<string, Promise<Result>>();
+  /** Speculative runs not started yet, by vector key. `get` starts one at once when it is asked for. */
+  private readonly waiting = new Map<string, (urgent: boolean) => void>();
   private running = 0;
-  private readonly queue: Array<() => void> = [];
 
   constructor(private readonly target: Target, private readonly createdAt: number) {}
 
-  /** Result for `vector`; starts the run now if nobody has. */
+  /** Result for `vector`; starts the run now, ahead of speculative ones, if it has not started. */
   get(vector: ChaosVector): Promise<Result> {
     const key = JSON.stringify(vector);
+    const queued = this.waiting.get(key);
+    if (queued) {
+      this.waiting.delete(key);
+      queued(true);
+    }
     let p = this.cache.get(key);
-    if (!p) this.cache.set(key, (p = probe(this.target, vector, this.createdAt)));
+    if (!p) this.cache.set(key, (p = probe(this.target, vector, this.createdAt, true)));
     return p;
   }
 
@@ -72,19 +85,64 @@ class Prober {
   speculate(vector: ChaosVector): void {
     const key = JSON.stringify(vector);
     if (this.cache.has(key)) return;
-    const run = () => {
-      this.running++;
-      const p = probe(this.target, vector, this.createdAt);
-      p.catch(() => undefined).finally(() => { this.running--; this.queue.shift()?.(); });
-      return p;
-    };
     const promise = new Promise<Result>((resolve, reject) => {
-      const start = () => run().then(resolve, reject);
-      if (this.running < SPECULATION) start(); else this.queue.push(start);
+      const start = (urgent: boolean) => {
+        this.running++;
+        probe(this.target, vector, this.createdAt, urgent).then(resolve, reject).finally(() => {
+          this.running--;
+          this.startNext();
+        });
+      };
+      if (this.running < SPECULATION) start(false); else this.waiting.set(key, start);
     });
     promise.catch(() => undefined); // an error nobody asked about must not crash the process; get() still rethrows it
     this.cache.set(key, promise);
   }
+
+  private startNext(): void {
+    const next = this.waiting.entries().next();
+    if (next.done) return;
+    this.waiting.delete(next.value[0]);
+    next.value[1](false);
+  }
+}
+interface SearchState {
+  /** Probes started so far, across all attempts. */
+  probes: number;
+  /** Full test name as Vitest reports it, learned from the first probe. */
+  fullName: string;
+}
+
+/** One fast-check pass with one seed. Returns the shrunk failing vector, or undefined when nothing failed. */
+async function findVector(
+  opts: SearchOptions, arbitrary: fc.Arbitrary<ChaosVector>, state: SearchState, createdAt: number, fastCheckSeed: number,
+): Promise<{ vector?: ChaosVector; steps: number }> {
+  const maxProbes = opts.maxProbes ?? 60;
+  const prober = new Prober(opts.target, createdAt);
+  const asked = new Set<string>();
+  let steps = 0;
+  let lastFailing = "";
+  // fast-check draws the same values for the same seed, so the values it will try first can run in parallel.
+  fc.sample(arbitrary, { seed: fastCheckSeed, numRuns: SPECULATION }).forEach((v) => prober.speculate(v));
+
+  const property = fc.asyncProperty(arbitrary, async (vector) => {
+    const key = JSON.stringify(vector);
+    if (!asked.has(key)) {
+      if (state.probes >= maxProbes) return true; // budget spent: stop shrinking, keep the best failure so far
+      asked.add(key);
+      state.probes++;
+    }
+    const result = await prober.get(vector);
+    state.fullName = result.fullName;
+    if (result.failed && key !== lastFailing) {
+      lastFailing = key;
+      opts.onStep?.({ kind: steps++ === 0 ? "found" : "shrunk", vector, probes: state.probes });
+      shrinkNeighbours(vector).forEach((n) => prober.speculate(n));
+    }
+    return !result.failed;
+  });
+  const details = await fc.check(property, { seed: fastCheckSeed, numRuns: SPECULATION });
+  return { vector: details.failed ? (details.counterexample as [ChaosVector])[0] : undefined, steps };
 }
 
 /**
@@ -97,56 +155,32 @@ export async function searchPossession(opts: SearchOptions): Promise<SearchResul
   const baseSeed = opts.fastCheckSeed ?? 1;
   const maxProbes = opts.maxProbes ?? 60;
   const createdAt = opts.now ?? Date.now();
-  const confirmRuns = opts.confirmRuns ?? 30;
+  const confirmRuns = opts.confirmRuns ?? E1_RUNS;
   const arbitrary = chaosVectorArbitrary(createdAt);
   const notes: string[] = [];
-  let probes = 0;
-  let fullName = target.name;
+  const state: SearchState = { probes: 0, fullName: target.name };
   let best: SearchResult | undefined;
 
-  for (let attempt = 0; attempt < ATTEMPTS && probes < maxProbes; attempt++) {
+  for (let attempt = 0; attempt < ATTEMPTS && state.probes < maxProbes; attempt++) {
     const fastCheckSeed = baseSeed + attempt;
-    const prober = new Prober(target, createdAt);
-    const asked = new Set<string>();
-    let steps = 0;
-    let lastFailing = "";
-    // fast-check draws the same values for the same seed, so the values it will try first can run in parallel.
-    fc.sample(arbitrary, { seed: fastCheckSeed, numRuns: SPECULATION }).forEach((v) => prober.speculate(v));
-
-    const property = fc.asyncProperty(arbitrary, async (vector) => {
-      const key = JSON.stringify(vector);
-      if (!asked.has(key)) {
-        if (probes >= maxProbes) return true; // budget spent: stop shrinking, keep the best failure so far
-        asked.add(key);
-        probes++;
-      }
-      const result = await prober.get(vector);
-      fullName = result.fullName;
-      if (result.failed && key !== lastFailing) {
-        lastFailing = key;
-        opts.onStep?.({ kind: steps++ === 0 ? "found" : "shrunk", vector, probes });
-        shrinkNeighbours(vector).forEach((n) => prober.speculate(n));
-      }
-      return !result.failed;
-    });
-    const details = await fc.check(property, { seed: fastCheckSeed, numRuns: SPECULATION });
-    if (!details.failed) {
-      notes.push(`attempt ${attempt + 1} (fast-check seed ${fastCheckSeed}): no failing vector in ${probes} probes so far`);
+    const label = `attempt ${attempt + 1} (fast-check seed ${fastCheckSeed})`;
+    const { vector, steps } = await findVector(opts, arbitrary, state, createdAt, fastCheckSeed);
+    if (!vector) {
+      notes.push(`${label}: no failing vector in ${state.probes} probes so far`);
       continue;
     }
-    const vector = (details.counterexample as [ChaosVector])[0];
     const confirmation = await confirm(target, vector, createdAt, confirmRuns, undefined, opts.onConfirmRun);
     const candidate: SearchResult = {
-      vector, createdAt, fullName, confirmation, fastCheckSeed, probes, shrinkSteps: Math.max(0, steps - 1),
-      meetsE1: confirmation.failures >= Math.ceil((E1_MIN_FAILURES / 30) * confirmRuns), notes,
+      vector, createdAt, fullName: state.fullName, confirmation, fastCheckSeed, probes: state.probes, shrinkSteps: Math.max(0, steps - 1),
+      meetsE1: confirmation.failures >= minFailuresForE1(confirmRuns), notes,
     };
     if (!best || confirmation.failures > best.confirmation.failures) best = candidate;
     if (candidate.meetsE1) break;
-    notes.push(`attempt ${attempt + 1} (fast-check seed ${fastCheckSeed}): shrunk vector failed only ${confirmation.failures}/${confirmRuns} runs, below the 29/30 needed; searching again`);
+    notes.push(`${label}: shrunk vector failed only ${confirmation.failures}/${confirmRuns} runs, below the 29/30 needed; searching again`);
   }
 
   if (!best) {
-    throw new Error(`No failure found for "${target.name}" in ${probes} probes under chaos. The test may be stable, or raise --max-probes.`);
+    throw new Error(`No failure found for "${target.name}" in ${state.probes} probes under chaos. The test may be stable, or raise --max-probes.`);
   }
-  return { ...best, probes, notes };
+  return { ...best, probes: state.probes, notes };
 }

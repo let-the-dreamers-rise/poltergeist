@@ -9,7 +9,7 @@ export const fg = (s: Style, code: number, text: string, bold = false) =>
   s.color ? `\x1b[${bold ? "1;" : ""}38;5;${code}m${text}\x1b[0m` : text;
 
 export const colorEnabled = (env: NodeJS.ProcessEnv = process.env, isTTY = Boolean(process.stdout.isTTY)) =>
-  !("NO_COLOR" in env && env.NO_COLOR !== "") && (isTTY || Boolean(env.FORCE_COLOR));
+  !("NO_COLOR" in env && env.NO_COLOR !== "") && (isTTY || (Boolean(env.FORCE_COLOR) && env.FORCE_COLOR !== "0"));
 
 const strip = (s: Style, t: ScanTest) =>
   t.cells.map((c) => {

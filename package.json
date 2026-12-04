@@ -38,7 +38,8 @@
     "demo": "vitest run --root haunted-demo",
     "poltergeist": "tsx src/cli.ts",
     "pages": "tsx src/cli.ts report --demo && tsx src/cli.ts report --site",
-    "screens": "tsx scripts/screens.ts"
+    "screens": "tsx scripts/screens.ts",
+    "acceptance": "tsx scripts/acceptance.ts"
   },
   "dependencies": {
     "fast-check": "^4.11.0",

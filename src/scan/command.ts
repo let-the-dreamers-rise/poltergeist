@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { intFlag, requireDirectory, storablePath } from "../util.js";
 import { colorEnabled, renderScan } from "./render.js";
 import { scan, type ScanResult } from "./scan.js";
 
@@ -18,13 +19,9 @@ export function parseScanArgs(argv: string[]) {
       out: { type: "string", default: path.join(".poltergeist", "scan.json") },
     },
   });
-  const int = (flag: string, raw: string, min: number) => {
-    const n = Number(raw);
-    if (!Number.isInteger(n) || n < min) throw new Error(`--${flag} must be an integer >= ${min}, got "${raw}"`);
-    return n;
-  };
+  requireDirectory(values.root!, "--root");
   return {
-    root: values.root!, runs: int("runs", values.runs!, 1), baseSeed: int("seed", values.seed!, 0),
+    root: storablePath(values.root!), runs: intFlag("runs", values.runs!, 1), baseSeed: intFlag("seed", values.seed!, 0),
     file: values.file, testName: values.t, out: values.out!,
   };
 }
@@ -39,7 +36,7 @@ export async function scanCommand(argv: string[]): Promise<number> {
   const style = { color: colorEnabled() };
   const result = await scan({
     ...o,
-    onRun: (done, total) => { if (process.stderr.isTTY) process.stderr.write(`\r  possessing… ${done}/${total}`); },
+    onRun: (done, total) => { if (process.stderr.isTTY) process.stderr.write(`\r  possessingï¿½ ${done}/${total}`); },
   });
   if (process.stderr.isTTY) process.stderr.write("\r\x1b[K");
   console.log(renderScan(result, style));

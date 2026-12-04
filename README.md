@@ -16,7 +16,7 @@ No Kiro account, no credits. Node 22 or newer.
 npx poltergeist demo
 ```
 
-It runs on the bundled `haunted-demo` (six real flake patterns plus seven stable controls) and takes about a minute: scan, possess the most haunted test, replay a recorded exorcism with `exorcise --dry-run`, then write `report/index.html`. Open that file in a browser.
+It runs on the bundled `haunted-demo` (six real flake patterns plus seven stable controls) and takes under a minute: scan, possess the most haunted test, replay a recorded exorcism with `exorcise --dry-run`, then write `report/index.html`. Open that file in a browser.
 
 From a clone of this repo: `npm install && npm run poltergeist -- demo`.
 
@@ -66,7 +66,7 @@ seed failure rate  30/30 (100.0%) → 0/30 (0.0%)
 Open report\index.html in a browser.
 ```
 
-The scan rates vary from run to run (the flakes are random). The replayed exorcism in step 3 is a recorded fixture in the shape `poltergeist exorcise` writes, not a live Kiro call (the report says "demo data"). Three of the six ghosts have one: order dependence, time of day, unseeded random. If the most haunted test has none, the demo possesses the most haunted one that does.
+The scan rates vary from run to run (the flakes are random). The replayed exorcism in step 3 is a real recorded run of `poltergeist exorcise` with the headless Kiro agent (see `docs/runs/`), replayed without a Kiro call (the report says "demo data"). Three of the six ghosts have one: order dependence, time of day, timer race. If the most haunted test has none, the demo possesses the most haunted one that does.
 
 ## Commands
 
@@ -78,9 +78,11 @@ The scan rates vary from run to run (the flakes are random). The replayed exorci
 | `poltergeist exorcise <possession dir> [--dry-run]` | Calls the Kiro agent, verifies, writes `exorcism.patch` and `exorcism.json`. `--dry-run` replays a stored one. |
 | `poltergeist verify <possession dir> --workdir <dir>` | Runs E-1..E-6 on a fix you made by hand. |
 | `poltergeist report [--demo] [--site]` | Writes `report/index.html` (or `site/index.html`, the landing page). |
-| `poltergeist demo [--runs 12]` | The 30-second path above. |
+| `poltergeist demo [--runs 12]` | The one-minute path above. |
 | `poltergeist init` | Copies the exorcist agent and the weakening fence into `./.kiro`. |
 | `poltergeist fence` | The check behind the weakening-fence hook. |
+
+Every command takes `--help`; `poltergeist --version` prints the version. Chaos runs go to up to four background processes that each keep a Vitest instance warm (about one test file per second each). Set `POLTERGEIST_ENGINE=process` to start a fresh Vitest process for every run instead (slower).
 
 ## On your own repo
 

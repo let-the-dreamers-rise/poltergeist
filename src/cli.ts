@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
+import { closePool } from "./chaos/index.js";
 import { demoCommand, DEMO_USAGE } from "./demo/command.js";
 import { exorciseCommand, EXORCISE_USAGE, verifyCommand, VERIFY_USAGE } from "./exorcist/command.js";
 import { fenceCommand, FENCE_USAGE } from "./hooks/command.js";
@@ -21,18 +23,48 @@ const commands: Record<string, { run: Command; usage: string }> = {
   fence: { run: fenceCommand, usage: FENCE_USAGE },
 };
 
+const HELP_FLAGS = new Set(["help", "--help", "-h"]);
+
+function usageList(): string {
+  return Object.values(commands).map((c) => `  ${c.usage}`).join("\n");
+}
+
+function version(): string {
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
+  return pkg.version;
+}
+
 async function main(argv: string[]): Promise<number> {
   const [name, ...rest] = argv;
-  const command = name ? commands[name] : undefined;
-  if (!command) {
-    const list = Object.values(commands).map((c) => `  ${c.usage}`).join("\n");
-    console.error(name ? `Unknown command "${name}".\n${list}` : `Usage:\n${list}`);
-    return name ? 1 : 0;
+  if (name === "--version" || name === "-v") {
+    console.log(version());
+    return 0;
   }
-  return command.run(rest);
+  if (!name || HELP_FLAGS.has(name)) {
+    console.log(`poltergeist ${version()}: the exorcist for flaky tests\n\nUsage:\n${usageList()}`);
+    return 0;
+  }
+  const command = commands[name];
+  if (!command) {
+    console.error(`Unknown command "${name}".\n${usageList()}`);
+    return 1;
+  }
+  if (rest.includes("--help") || rest.includes("-h")) {
+    console.log(command.usage);
+    return 0;
+  }
+  try {
+    return await command.run(rest);
+  } catch (err) {
+    // Flag mistakes from node:util parseArgs get the command's usage line appended.
+    if (err instanceof TypeError && (err as NodeJS.ErrnoException).code?.startsWith("ERR_PARSE_ARGS")) {
+      throw new Error(`${err.message}\n${command.usage}`);
+    }
+    throw err;
+  }
 }
 
 main(process.argv.slice(2)).then(
   (code) => { process.exitCode = code; },
   (err) => { console.error(`poltergeist: ${err instanceof Error ? err.message : err}`); process.exitCode = 1; },
-);
+).finally(closePool);

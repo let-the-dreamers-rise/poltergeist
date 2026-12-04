@@ -1,4 +1,4 @@
-﻿/**
+/**
  * One point in the chaos space. Every field except `seed` is optional: an absent
  * field means "that perturbation is off", so a vector can be shrunk to the
  * minimal set of active perturbations.
@@ -23,7 +23,12 @@ export const BASE_CONFIG_ENV = "POLTERGEIST_BASE_CONFIG";
 
 export function parseVector(raw: string | undefined): ChaosVector | undefined {
   if (!raw) return undefined;
-  const v = JSON.parse(raw) as ChaosVector;
+  let v: ChaosVector;
+  try {
+    v = JSON.parse(raw) as ChaosVector;
+  } catch {
+    throw new Error(`${CHAOS_ENV} is not valid JSON: ${raw.slice(0, 80)}`);
+  }
   if (typeof v !== "object" || v === null || typeof v.seed !== "number") {
     throw new Error(`${CHAOS_ENV} must be a JSON object with a numeric "seed"`);
   }

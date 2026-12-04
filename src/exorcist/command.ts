@@ -5,6 +5,7 @@ import { DEFAULT_SCAN, readScan } from "../possess/command.js";
 import { renderHeader } from "../possess/render.js";
 import type { Possession } from "../possess/types.js";
 import { colorEnabled, C, fg, type Style } from "../scan/render.js";
+import { intFlag } from "../util.js";
 import { parseDiff } from "./diff.js";
 import { MAX_REVISIONS, exorcise, replayExorcism } from "./runner.js";
 import { renderBeforeAfter, renderChecks, renderVerdict } from "./render.js";
@@ -107,15 +108,10 @@ export async function exorciseCommand(argv: string[]): Promise<number> {
     return record.checks.every((c) => c.pass) ? 0 : 1;
   }
 
-  const int = (flag: string, raw: string) => {
-    const n = Number(raw);
-    if (!Number.isInteger(n) || n < 1) throw new Error(`--${flag} must be an integer >= 1, got "${raw}"`);
-    return n;
-  };
   const outcome = await exorcise({
     possessionDir: dir,
-    maxRevisions: int("max-revisions", values["max-revisions"]!),
-    agentTimeoutMs: int("agent-timeout-min", values["agent-timeout-min"]!) * 60_000,
+    maxRevisions: intFlag("max-revisions", values["max-revisions"]!, 1),
+    agentTimeoutMs: intFlag("agent-timeout-min", values["agent-timeout-min"]!, 1) * 60_000,
     verify: { knownGhosts: knownGhosts(possession), onProgress: progress() },
     log: (line) => console.log(fg(style, C.mute, `  ${line}`)),
   });

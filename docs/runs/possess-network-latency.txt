@@ -1,25 +1,25 @@
-﻿ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
-Γöé POLTERGEIST ┬╖ possess reads seat availability ┬╖ haunted-demo Γöé
-ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+┌──────────────────────────────────────────────────────────────┐
+│ POLTERGEIST · possess reads seat availability · haunted-demo │
+└──────────────────────────────────────────────────────────────┘
 
 searching the chaos space with fast-check (seed 1, up to 60 probes)
 
-  Γ£ù found   probe 17  seed=0 randomSeed=29368 timerJitterMs=1 clockOffsetMs=19832767 fetchLatencyMs=[0,10]
-  Γåô shrunk  probe 19  drop timerJitterMs
-  Γåô shrunk  probe 21  drop clockOffsetMs
-  Γåô shrunk  probe 23  drop fetchLatencyMs
+  ✗ found   probe 17  seed=0 randomSeed=29368 timerJitterMs=1 clockOffsetMs=19832767 fetchLatencyMs=[0,10]
+  ↓ shrunk  probe 19  drop timerJitterMs
+  ↓ shrunk  probe 21  drop clockOffsetMs
+  ↓ shrunk  probe 23  drop fetchLatencyMs
   ! attempt 1 (fast-check seed 1): no failing vector in 8 probes so far
   ! attempt 2 (fast-check seed 2): no failing vector in 16 probes so far
 
 confirming the seed 30 times, then comparing with the original runs
 
-before  ΓûêΓÿáΓûêΓûêΓÿáΓûêΓûêΓÿáΓûêΓûêΓûêΓÿáΓûêΓÿáΓûêΓûêΓÿáΓûêΓûêΓûêΓûêΓÿáΓÿáΓûêΓûêΓûêΓûêΓûêΓûêΓûê  8 in 30  random chaos: the ghost
-after   ΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿá  30 in 30 possession seed: the bug
+before  █☠██☠██☠███☠█☠██☠████☠☠███████  8 in 30  random chaos: the ghost
+after   ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠  30 in 30 possession seed: the bug
 
 possession seed  seed=0 randomSeed=29368
 failure          promise rejected "Error: timeout" instead of resolving
 
-Γ£ù POSSESSED: the seed fails 30 of 30 runs (E-1 met)
+✗ POSSESSED: the seed fails 30 of 30 runs (E-1 met)
 
 wrote .poltergeist\possessions\network-latency--reads-seat-availability\possession.json
 wrote .poltergeist\possessions\network-latency--reads-seat-availability\autopsy.md
