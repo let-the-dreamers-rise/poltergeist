@@ -17,6 +17,8 @@ export interface Hero {
   stats: HeroStat[];
   /** The number shown for each phase of the séance: haunted, possessed, exorcised. */
   counts: [string, string, string];
+  /** Optional glass pill shown under the lede. */
+  link?: { label: string; href: string };
 }
 
 const PHASES = ["haunted", "possessed", "exorcised"] as const;
@@ -70,7 +72,8 @@ export function renderHero(h: Hero): string {
     <div class="hero-copy">
       <p class="eyebrow rv"><span>${esc(h.eyebrow)}</span>${h.badge ? `<span class="badge">${esc(h.badge)}</span>` : ""}</p>
       <h1 class="display rv" id="hero-title" style="--L:${longest};--i:1">${lines}</h1>
-      <p class="lede rv" style="--i:2">${h.ledeHtml}</p>
+      <p class="lede rv" style="--i:2">${h.ledeHtml}</p>${h.link ? `
+      <a class="pill-link rv" style="--i:3" href="${esc(h.link.href)}">${esc(h.link.label)}<span aria-hidden="true"> ↗</span></a>` : ""}
     </div>
     <div class="stage">
       <div class="stage-h"><p class="fig">Fig. 1 · the subject</p><button class="replay" type="button" data-ghost-replay>Replay séance ↺</button></div>

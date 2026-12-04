@@ -69,6 +69,7 @@ export function buildSite(data: ReportData): string {
     ledeHtml: `A 1-in-30 ghost becomes a <strong>${stats.headline.seedRate ? fraction(stats.headline.seedRate) : "30/30"}</strong> bug you can replay. A Kiro agent fixes it, and six deterministic seals decide whether the fix ships.`,
     stats: headlineStats(stats),
     counts: counts(stats),
+    link: { label: "Enter the séance (3D)", href: "seance.html" },
   });
   const tryIt = featured ? renderTry({
     title: `Try it in <em class="serif">thirty</em> seconds.`,
