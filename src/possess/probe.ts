@@ -1,4 +1,4 @@
-import { runUnderChaos, type ChaosVector, type TestOutcome } from "../chaos/index.js";
+import { rerunOnHarnessError, runUnderChaos, type ChaosVector, type TestOutcome } from "../chaos/index.js";
 import type { Target } from "./types.js";
 
 export interface Probe {
@@ -48,7 +48,7 @@ export function findOutcome(tests: TestOutcome[], target: Target): TestOutcome {
  * The file runs in full (no -t filter) so order-dependent tests see their neighbours.
  */
 export async function probe(target: Target, vector: ChaosVector, createdAt: number): Promise<Probe & { fullName: string }> {
-  const run = await runUnderChaos(target.file, undefined, anchorClock(vector, createdAt), { root: target.root, pool: "threads" });
+  const run = await rerunOnHarnessError(() => runUnderChaos(target.file, undefined, anchorClock(vector, createdAt), { root: target.root, pool: "threads" }));
   const outcome = findOutcome(run.tests, target);
   return { failed: outcome.status === "failed", message: outcome.message, fullName: outcome.name };
 }

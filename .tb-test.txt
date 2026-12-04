@@ -1,0 +1,403 @@
+﻿
+> poltergeist@0.1.0 test
+> vitest run --passWithNoTests
+
+
+ RUN  v5.1.2 C:/pg/laneA
+
+ ❯ tests/possess.test.ts (14 tests | 4 failed) 55530ms
+   ❯ possess finds and shrinks the planted ghosts (4)
+     × time of day: only the clock shift remains 54966ms
+     × unseeded random: only the Math.random seed remains 52281ms
+     × shared state leak: fails in file order, no perturbation needed 47498ms
+     × order dependence: only the shuffle remains, identically for a fixed fast-check seed 55479ms
+node.exe : node:internal/modules/cjs/loader:1404
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/cjs/loader:1404:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+node:internal/modules/cjs/loader:1404
+  throw err;
+  ^
+
+Error: Cannot find module 'C:/pg/laneA/node_modules/vitest/suppress-warnings.cjs'
+Require stack:
+- internal/preload
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at node:internal/modules/cjs/loader:2045:12
+    at loadPreloadModules (node:internal/process/pre_execution:743:5)
+    at setupUserModules (node:internal/process/pre_execution:208:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ 'internal/preload' ]
+}
+
+Node.js v22.17.0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/possess.test.ts > possess finds and shrinks the planted ghosts > time of day: only the clock shift remains
+ FAIL  tests/possess.test.ts > possess finds and shrinks the planted ghosts > unseeded random: only the Math.random 
+seed remains
+ FAIL  tests/possess.test.ts > possess finds and shrinks the planted ghosts > shared state leak: fails in file order, 
+no perturbation needed
+Error: vitest not found
+ ❯ runUnderChaos src/chaos/runner.ts:85:19
+     83|   const bin = findUp(root, path.join("node_modules", "vitest", "vitest…
+     84|     ?? findUp(here, path.join("node_modules", "vitest", "vitest.mjs"));
+     85|   if (!bin) throw new Error("vitest not found");
+       |                   ^
+     86|
+     87|   const tmp = mkdtempSync(path.join(tmpdir(), "poltergeist-"));
+ ❯ src/possess/probe.ts:51:47
+ ❯ rerunOnHarnessError src/chaos/runner.ts:61:20
+ ❯ probe src/possess/probe.ts:51:21
+ ❯ src/possess/probe.ts:68:23
+ ❯ confirm src/possess/probe.ts:65:27
+ ❯ searchPossession src/possess/search.ts:138:32
+ ❯ possess src/possess/possess.ts:44:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/possess.test.ts > possess finds and shrinks the planted ghosts > order dependence: only the shuffle 
+remains, identically for a fixed fast-check seed
+Error: vitest not found
+ ❯ runUnderChaos src/chaos/runner.ts:85:19
+     83|   const bin = findUp(root, path.join("node_modules", "vitest", "vitest…
+     84|     ?? findUp(here, path.join("node_modules", "vitest", "vitest.mjs"));
+     85|   if (!bin) throw new Error("vitest not found");
+       |                   ^
+     86|
+     87|   const tmp = mkdtempSync(path.join(tmpdir(), "poltergeist-"));
+ ❯ src/possess/probe.ts:51:47
+ ❯ rerunOnHarnessError src/chaos/runner.ts:61:20
+ ❯ probe src/possess/probe.ts:51:21
+ ❯ src/possess/probe.ts:68:23
+ ❯ confirm src/possess/probe.ts:65:27
+ ❯ searchPossession src/possess/search.ts:138:32
+ ❯ possess src/possess/possess.ts:44:18
+ ❯ expectPossession tests/possess.test.ts:122:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 9 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+ ❯ EventEmitter.emit node:events:530:35
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly with exit code 1 during starting state
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+ ❯ ChildProcess.emit node:events:530:35
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 38 passed (42)
+     Errors  9 errors
+   Start at  01:00:48
+   Duration  67.54s (tests 97%, transform 2%, import 1%)
+

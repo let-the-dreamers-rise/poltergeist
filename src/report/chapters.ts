@@ -158,7 +158,7 @@ function exorcismCase(e: PossessionEntry, index: number): string {
 
 export function renderExorcise(data: ReportData): string {
   const cases = data.entries.map(exorcismCase).join("");
-  const note = data.demo ? " The exorcism records in this demo are recorded fixtures, written in the format <code>poltergeist exorcise</code> produces." : "";
+  const note = data.demo ? " The exorcisms in this demo were recorded from real <code>poltergeist exorcise</code> runs with the headless Kiro agent, and replay here without a Kiro call." : "";
   return `<section class="chapter" id="exorcise" aria-labelledby="h-exorcise"><div class="wrap">
   ${chapterHead(4, "Exorcise", `Six seals, or <em class="serif">no</em> fix.`,
     `The exorcist agent proposes a fix. Deterministic code accepts or rejects it against the canon, E-1 to E-6.${note}`, "h-exorcise")}

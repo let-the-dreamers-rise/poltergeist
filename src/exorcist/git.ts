@@ -41,6 +41,13 @@ export async function diffSince(dir: string, base: string): Promise<string> {
   return tracked + untracked.map((f) => newFileDiff(f, readFileSync(path.join(dir, f), "utf8"))).join("");
 }
 
+/** Changed or new files in the checkout that lie outside `projectPrefix`, relative to the repository root. */
+export async function changesOutside(dir: string, projectPrefix: string): Promise<string[]> {
+  const status = await git(dir, ["status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"]);
+  const inside = projectPrefix ? `${projectPrefix}/` : "";
+  return status.split("\0").filter(Boolean).map((entry) => entry.slice(3)).filter((f) => !f.startsWith(inside));
+}
+
 /** A detached or branch worktree of `repo` at `ref`, in a fresh temp directory. */
 export async function addWorktree(repo: string, ref: string, branch?: string): Promise<string> {
   const dest = path.join(mkdtempSync(path.join(realpathSync.native(tmpdir()), "poltergeist-wt-")), "tree");

@@ -1,7 +1,7 @@
 import fc from "fast-check";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { runUnderChaos, type ChaosVector } from "../chaos/index.js";
+import { rerunOnHarnessError, runUnderChaos, type ChaosVector } from "../chaos/index.js";
 import { MAX_CONCURRENT_RUNS } from "../chaos/limiter.js";
 import { chaosVectorArbitrary } from "../possess/arbitrary.js";
 import { confirm, probe } from "../possess/probe.js";
@@ -75,7 +75,7 @@ export async function checkE3(target: Target, opts: E3Options = {}): Promise<Che
   try {
     const vectors = fc.sample(chaosVectorArbitrary(now), { numRuns: count, seed: sampleSeed });
     const failures = await runVectors(target, vectors, now, opts.onProgress);
-    const suite = await runUnderChaos(undefined, undefined, undefined, { root: target.root, timeoutMs: 120_000 });
+    const suite = await rerunOnHarnessError(() => runUnderChaos(undefined, undefined, undefined, { root: target.root, timeoutMs: 120_000 }));
     const ignored = suite.tests.filter((t) => t.status === "failed" && opts.knownGhosts?.has(`${t.file}::${t.name}`));
     const broken = suite.tests.filter((t) => t.status === "failed" && !ignored.includes(t));
     const ghostNote = ignored.length ? `, ${ignored.length} other known ghost${ignored.length === 1 ? "" : "s"} ignored` : "";
@@ -83,7 +83,7 @@ export async function checkE3(target: Target, opts: E3Options = {}): Promise<Che
     const names = broken.map((t) => `${t.file} > ${t.name}`).join("; ");
     return result("E-3", failures === 0 && broken.length === 0 && suite.tests.length > 0, broken.length ? `${detail}; failing: ${names}` : detail);
   } catch (err) {
-    return result("E-3", false, `could not run the chaos seeds: ${message(err)}`);
+    return result("E-3", false, `could not run the chaos seeds (a harness error, not a test failure): ${message(err)}`);
   }
 }
 
@@ -94,10 +94,14 @@ export function checkE4(diff: FileDiff[]): CheckResult {
 }
 
 /** E-5: only autopsy-named files (and what they import), plus the new regression test, changed. */
-export function checkE5(diff: FileDiff[], allowed: Set<string>): CheckResult {
+export function checkE5(diff: FileDiff[], allowed: Set<string>, outsideProject: string[] = []): CheckResult {
   const outside = outOfScope(diff.map((f) => f.path), allowed);
-  return result("E-5", outside.length === 0, outside.length
-    ? `touched files the autopsy does not name: ${outside.join(", ")}`
+  const problems = [
+    ...(outside.length ? [`touched files the autopsy does not name: ${outside.join(", ")}`] : []),
+    ...(outsideProject.length ? [`touched files outside the project directory: ${outsideProject.join(", ")}`] : []),
+  ];
+  return result("E-5", problems.length === 0, problems.length
+    ? problems.join("; ")
     : `changed ${diff.map((f) => f.path).join(", ") || "nothing"}; all inside the autopsy scope`);
 }
 
@@ -148,6 +152,8 @@ export interface VerifyOptions extends E3Options {
   /** A finished E-1 for this possession, so revisions do not replay the unfixed tree again. */
   baseline?: RateCheck;
   seedRuns?: number;
+  /** Repository-relative files changed outside the project directory (the agent works in a worktree of the whole repository). */
+  outsideProject?: string[];
 }
 
 /** E-1 on a clean checkout of `base`. */
@@ -183,7 +189,7 @@ export async function verifyFix(ctx: VerifyContext, opts: VerifyOptions = {}): P
   const allowed = allowedFiles(named, (f) => baseFiles.get(f), (f) => existsSync(path.join(ctx.workdir, f)));
 
   const e4 = checkE4(diff);
-  const e5 = checkE5(diff, allowed);
+  const e5 = checkE5(diff, allowed, opts.outsideProject);
   const e6 = await checkE6(p, diff, target);
   const early = [e4, e5, e6].filter((c) => !c.pass);
 

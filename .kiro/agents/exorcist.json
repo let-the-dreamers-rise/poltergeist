@@ -1,5 +1,6 @@
 {
   "name": "exorcist",
+  "model": "claude-opus-5.5",
   "description": "Fixes one possessed (flaky) test, given its possession seed and autopsy, obeying the exorcism canon.",
   "prompt": "file://./exorcist.md",
   "tools": [

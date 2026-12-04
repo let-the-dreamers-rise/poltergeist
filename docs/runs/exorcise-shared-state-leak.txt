@@ -1,0 +1,7 @@
+┌────────────────────────────────────────────────────────────────┐
+│ POLTERGEIST · exorcise shared cart starts empty · haunted-demo │
+└────────────────────────────────────────────────────────────────┘
+
+  worktree C:\Users\ASHWIN GOYAL\AppData\Local\Temp\poltergeist-wt-SfUhrR\tree on branch exorcist/shared-state-leak--shared-cart-starts-empty (base 252e51f)
+  E-1 pass: seed fails 30 of 30 runs before the fix (needs 29)
+  revision 1/4: asking the exorcist agent

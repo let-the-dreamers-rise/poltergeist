@@ -51,6 +51,22 @@ function findBaseConfig(root: string): string | undefined {
   return undefined;
 }
 
+/** Vitest itself failed (timed out, crashed, wrote no report), so the run says nothing about the test. */
+export class HarnessError extends Error {}
+
+/** Runs `task` again when Vitest itself fails (a timeout or crash under load). A failing test is a result, never retried. */
+export async function rerunOnHarnessError<T>(task: () => Promise<T>, attempts = 3): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await task();
+    } catch (err) {
+      if (!(err instanceof HarnessError) || attempt >= attempts) throw err;
+    }
+  }
+}
+
+const tail = (text: string) => text.trim().split("\n").slice(-3).join(" | ");
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
@@ -85,14 +101,17 @@ export async function runUnderChaos(
   if (testName) args.push("-t", escapeRe(testName));
 
   try {
+    let stderrText = "";
     const exitCode = await limited(() => new Promise<number | null>((resolve, reject) => {
-      const child = execFile(process.execPath, args, { cwd: root, env, timeout: opts.timeoutMs ?? 60_000, maxBuffer: 64 << 20 },
+      const timeout = opts.timeoutMs ?? 60_000;
+      const child = execFile(process.execPath, args, { cwd: root, env, timeout, maxBuffer: 64 << 20 },
         (err, _stdout, stderr) => {
-          if (err && (err as any).killed) return reject(new Error(`vitest timed out\n${stderr}`));
+          if (err && (err as any).killed) return reject(new HarnessError(`vitest timed out after ${timeout / 1000} s in ${root}\n${stderr}`));
+          stderrText = String(stderr);
           resolve(child.exitCode);
         });
     }));
-    if (!existsSync(out)) throw new Error(`vitest produced no JSON report (exit ${exitCode})`);
+    if (!existsSync(out)) throw new HarnessError(`vitest produced no JSON report (exit ${exitCode}): ${tail(stderrText) || "no output"}`);
     const json = JSON.parse(readFileSync(out, "utf8"));
     const tests: TestOutcome[] = [];
     for (const f of json.testResults ?? []) {
