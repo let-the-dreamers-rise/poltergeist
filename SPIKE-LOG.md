@@ -1,4 +1,4 @@
-# SPIKE LOG (one line per Kiro call)
+﻿# SPIKE LOG (one line per Kiro call)
 
 | # | task | engine | wall time | credits | result |
 |---|---|---|---|---|---|
@@ -37,3 +37,5 @@
 | lv-video | main call | v3 | 2489s | 0 | exit 98 |
 | lv-video | KIRO CALL FAILED, moving on | | | | exit 98 |
 | merge:lane/video|C:\pg\laneV\.lane-done | merged | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |
+| lr-realworld | main call | v3 | 4804s | 48.1 | exit 0 |
+| lr-realworld | GATE GREEN | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |

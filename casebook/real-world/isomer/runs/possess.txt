@@ -1,0 +1,6 @@
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ POLTERGEIST · possess should reject a scheduledAt earlier than the minimum lead time, attaching the error to unpublishTime when the date is today · casebook/real-world/isomer │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+searching the chaos space with fast-check (seed 1, up to 150 probes)
+

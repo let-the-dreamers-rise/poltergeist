@@ -4,3 +4,6 @@ dist/
 *.log
 
 haunted-demo/.vitest/
+casebook/**/node_modules/
+.tb-*.txt
+.tb-*.txt

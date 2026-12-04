@@ -135,3 +135,12 @@ Three textual conflicts, resolved by hand (no subagents: the conflicts were smal
 - `STATUS.txt` takes the lane's newer timestamp and task (`lv-video`) and keeps main's two tasks, marked merged as the spike log records. Written as UTF-8 without the BOM the lane side carried.
 - Regenerated `report/index.html` and `site/index.html` with `npm run pages`; output is byte-identical to the merged versions.
 - `npm test`: 15 files, 143 tests passed. `npx tsc --noEmit`: exit 0.
+## Lane R: real-world proof (time-boxed to 00:45 IST)
+
+Picked [opengovsg/isomer PR #3634](https://github.com/opengovsg/isomer/pull/3634), a Vitest test that fails 3 minutes a day (23:58 to 00:01). Vendored the original schema and the pre-fix test into `casebook/real-world/isomer/` with the licence. Write-up: `casebook/real-world/README.md`.
+
+Result at the time box: not possessed, not exorcised. `possess --max-probes 150` stopped after 12 probes because `findVector` passes `numRuns: SPECULATION` to fast-check, so the probe budget is never used. That cap is a real limit for rare ghosts; it is recorded, not fixed (no time left to fix it with a test). A hand-built 23:58 run did not finish before the time box.
+
+Environment: root `node_modules` was found empty mid-lane and was restored by copying laneQ's (identical lockfile); npm installs stalled, so date-fns and zod were fetched as tarballs and bundled with esbuild into `vendor/`.
+
+Subagents: none used. The steps were sequential (find, vendor, install, scan, possess, exorcise), and machine load, not agent throughput, was the bottleneck.
