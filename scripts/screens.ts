@@ -46,15 +46,18 @@ async function main(): Promise<void> {
       });
       await page.goto(pathToFileURL(path.resolve(file)).href);
       const key = `${name}-${vp.name}`;
-      await page.waitForTimeout(1000);
-      await page.screenshot({ path: path.join(OUT, `${key}-hero-1-haunted.png`) });
-      await page.waitForTimeout(1700);
-      await page.screenshot({ path: path.join(OUT, `${key}-hero-2-possessed.png`) });
+      await page.waitForTimeout(600);
       const before = await page.evaluate(() => (window as unknown as { __ghost: { frames: number } }).__ghost.frames);
       await page.waitForTimeout(3000);
       const after = await page.evaluate(() => (window as unknown as { __ghost: { frames: number } }).__ghost.frames);
-      await page.screenshot({ path: path.join(OUT, `${key}-hero-3-exorcised.png`) });
-      await scrollThrough(page);
+      // Six frames across the first three seconds of the sequence, then the settled state. Rendered at exact times, not wall-clock.
+      const hero = page.locator(".hero");
+      for (const [i, t] of [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 6.0].entries()) {
+        await page.evaluate((at) => (window as unknown as { __ghost: { seek(t: number): void } }).__ghost.seek(at), t);
+        await page.waitForTimeout(120);
+        await page.screenshot({ path: path.join(OUT, `${key}-hero-frame-${i + 1}-t${t.toFixed(1)}.png`) });
+      }
+      await hero.screenshot({ path: path.join(OUT, `${key}-hero-alone.png`) });      await scrollThrough(page);
       await page.screenshot({ path: path.join(OUT, `${key}-full.png`), fullPage: true });
       const m = await page.evaluate(() => ({
         cls: (window as unknown as { __cls: number }).__cls,

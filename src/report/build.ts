@@ -65,7 +65,7 @@ export function buildSite(data: ReportData): string {
   const focus: ReportData = { ...data, entries: featured ? [featured] : [] };
   const hero = renderHero({
     eyebrow: "The exorcist for flaky tests",
-    lines: ["Catch the flake.", "Then prove", "it's gone."],
+    lines: ["Catch", "the flake.", "Then prove", "it's gone."],
     ledeHtml: `A 1-in-30 ghost becomes a <strong>${stats.headline.seedRate ? fraction(stats.headline.seedRate) : "30/30"}</strong> bug you can replay. A Kiro agent fixes it, and six deterministic seals decide whether the fix ships.`,
     stats: headlineStats(stats),
     counts: counts(stats),

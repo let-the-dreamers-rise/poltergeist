@@ -21,3 +21,6 @@
 | task9 | GATE GREEN | | | | tests: Duration  255.63s (tests 99%); tsc exit 0 |
 | p1-live-exorcisms | main call | v3 | 3543s | 10.04 | exit 0 |
 | p1-live-exorcisms | GATE GREEN | | | | tests: Duration  673.24s (tests 99%); tsc exit 0 |
+| p2-design-pass | call failed (exit 1), attempt 1 | v3 | 4441s | 0 | {"type":"runError","data":{"sessionId":"sess_a3799dab-89e1-427a-9a00-362911743585","stage":"prompt","message":"Internal error (code -32603): |
+| p2-design-pass | main call | v3 | 4441s | 0 | exit 1 |
+| p2-design-pass | KIRO CALL FAILED, moving on | | | | exit 1 |

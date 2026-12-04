@@ -66,15 +66,17 @@ h1, h2, h3, p { margin: 0; }
 /* hero */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 96px 0 clamp(32px, 6vh, 64px); overflow: hidden; isolation: isolate; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -3;
-  background: radial-gradient(38vw 34vw at 56% 46%, rgba(255, 181, 71, .2), rgba(255, 106, 61, .07) 45%, transparent 70%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -3; animation: breathe 5s ease-in-out infinite;
+  background: radial-gradient(34vw 34vw at var(--gx, 58%) var(--gy, 50%), rgba(255, 181, 71, .26), rgba(255, 106, 61, .09) 48%, transparent 72%); }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(120% 90% at 55% 45%, transparent 45%, rgba(7, 8, 12, .8) 100%), linear-gradient(180deg, transparent 70%, var(--ink-0)); }
+  background: linear-gradient(90deg, rgba(7, 8, 12, .78), transparent 46%), radial-gradient(120% 90% at 55% 45%, transparent 50%, rgba(7, 8, 12, .8) 100%), linear-gradient(180deg, transparent 72%, var(--ink-0)); }
+@keyframes breathe { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
+.hero[data-phase="1"]::before { background: radial-gradient(34vw 34vw at var(--gx, 58%) var(--gy, 50%), rgba(255, 77, 94, .22), rgba(255, 106, 61, .07) 48%, transparent 72%); }
 .hero-grid { display: grid; gap: 40px; align-items: end; }
 .eyebrow { display: flex; align-items: baseline; gap: 14px; font: 500 12px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); }
 .eyebrow .num { font: italic 400 30px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--candle); }
 .badge { display: inline-block; padding: 3px 10px; border: 1px solid var(--hair-2); border-radius: 999px; color: var(--spectral); letter-spacing: .1em; }
-.display { font: 500 clamp(2.25rem, min(7.2vw, calc(42vw / (var(--L, 8) * .6))), 7.5rem)/.95 var(--mono); letter-spacing: -.03em; margin: 22px 0 26px; text-wrap: balance; }
+.display { font: 500 clamp(2.25rem, min(7.2vw, calc(37vw / (var(--L, 8) * .6))), 7.5rem)/.95 var(--mono); letter-spacing: -.03em; margin: 22px 0 26px; text-wrap: balance; }
 .display .l { display: block; }
 .dim { background: linear-gradient(90deg, var(--text) -20%, rgba(236, 235, 230, .18) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { max-width: 52ch; color: var(--text-2); font-size: clamp(16px, 1.25vw, 19px); }
@@ -88,8 +90,8 @@ h1, h2, h3, p { margin: 0; }
 .stat b .bad { color: var(--haunt); }
 .stat b .good { color: var(--calm); }
 .stat > span { display: block; margin-top: 8px; font: 400 12.5px/1.4 var(--sans); color: var(--text-2); }
-.counter { position: absolute; z-index: 1; left: 50%; top: 13%; transform: translateX(-50%); text-align: center; pointer-events: none; font-family: var(--mono); }
-.counter b { display: block; font-weight: 500; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -.04em; line-height: 1; transition: transform .5s var(--ease), color .5s var(--ease); }
+.counter { position: absolute; z-index: 1; left: 58%; top: 12%; transform: translateX(-50%); text-align: center; pointer-events: none; font-family: var(--mono); }
+.counter b { display: block; font-weight: 500; font-size: clamp(2rem, 4.6vw, 4rem); letter-spacing: -.04em; line-height: 1; transition: transform .5s var(--ease), color .5s var(--ease); }
 .counter span { display: block; margin-top: 12px; text-shadow: 0 0 6px var(--ink-0), 0 0 14px var(--ink-0); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-2); }
 .counter[data-phase="1"] b { color: var(--haunt); } .counter[data-phase="2"] b { color: var(--calm); }
 .counter.snap b { animation: snap .6s var(--ease); }
@@ -103,6 +105,5 @@ h1, h2, h3, p { margin: 0; }
   .stat:nth-child(odd) { padding-right: 0; }
   .stat:first-child { grid-column: auto; }
   .stat b { font-size: clamp(1.6rem, 2.6vw, 2.6rem); }
-  .counter { top: 11%; left: 60%; }
 }
-@media (max-width: 999px) { .counter { top: 12%; } .hero { min-height: 100svh; } }
+@media (max-width: 999px) { .hero { padding-top: min(125vw, 500px); } .hero-grid { gap: 28px; } }

@@ -1,1 +1,14 @@
-﻿Autopilot: old driver finishing task6 (report + landing page); guarded driver takes over after it. See SPIKE-LOG.md.
+﻿Updated: 2026-12-04 20:27 IST
+Current task: p2-design-pass
+Kiro credits used (all calls so far): 119.97
+
+Tasks this run:
+  task9: green
+  p1-live-exorcisms: green
+  p2-design-pass: skipped (Kiro call failed: exit 1)
+  p5-hardening: queued
+  p3-oss-repro: queued
+  p12-video-kit: queued
+  p4-writeup: queued
+  p14-final-qa: queued
+  p15-judge-loop: queued
