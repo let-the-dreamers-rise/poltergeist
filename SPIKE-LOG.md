@@ -6,3 +6,6 @@
 | 2 | task 2 chaos layer | v3 headless | 939s | 4.58 | exit 0; gate run by driver |
 | task2 | GATE GREEN | | | | npm test + tsc pass |
 | note | tasks 3-6 calls failed instantly (exit 2): PowerShell 5.1 split the prompt at embedded double quotes. No code written, empty commits removed. Driver fixed to strip double quotes; rerunning. | | | 0 | |
+| task3 | run ended with error, retry 1 | v3 | 24s | 0 | {"type":"runError","data":{"sessionId":"sess_3990471f-25e3-45ec-90a3-d84a48e440b5","stage":"prompt","message":"Kiro could not load the available models. Please try again. (code -32000): {\"errorType\":\"ModelRegistryUnavailableError\",\"retryErrorType\":\"SERVER_ERROR\"}","errorType":"ModelRegistryUnavailableError","retryErrorType":"SERVER_ERROR"}} |
+| task3 | main call | v3 | 599s | 1.98 | exit 0 |
+| task3 | GATE GREEN | | | | npm test + tsc pass |
