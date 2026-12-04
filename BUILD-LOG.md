@@ -125,3 +125,13 @@ One textual conflict, in `STATUS.txt`; resolved by hand (no subagents: a single 
 - Kept the lane's screenshots in `docs/screens/` and `docs/screens/before/p2b-*`.
 - Dropped the lane's scratch files from the merge: `tmp-*.png`, `tmp-gate.*`, `tmp-old-site.html`, `tmp-tsc.txt`, `.tb-test.txt`, `.tb-tsc.txt` and `scripts/tmp-{build,fps,shot}.ts`.
 - Regenerated `report/index.html` and `site/index.html` with `poltergeist report --demo` and `--site`.
+
+## Merge of lane/video into main
+
+Three textual conflicts, resolved by hand (no subagents: the conflicts were small and in plain-text files). The lane's new files (scripts/record.ts, scripts/record/*, docs/video/terminal-*.txt, 	ests/record-terminal.test.ts) merged cleanly.
+
+- `package.json` keeps both scripts: main's `acceptance` and the lane's `record`.
+- `SPIKE-LOG.md` keeps every row from both sides, main's rows first, then the lane's `lv-video` rows.
+- `STATUS.txt` takes the lane's newer timestamp and task (`lv-video`) and keeps main's two tasks, marked merged as the spike log records. Written as UTF-8 without the BOM the lane side carried.
+- Regenerated `report/index.html` and `site/index.html` with `npm run pages`; output is byte-identical to the merged versions.
+- `npm test`: 15 files, 143 tests passed. `npx tsc --noEmit`: exit 0.

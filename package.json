@@ -39,7 +39,8 @@
     "poltergeist": "tsx src/cli.ts",
     "pages": "tsx src/cli.ts report --demo && tsx src/cli.ts report --site",
     "screens": "tsx scripts/screens.ts",
-    "acceptance": "tsx scripts/acceptance.ts"
+    "acceptance": "tsx scripts/acceptance.ts",
+    "record": "tsx scripts/record.ts"
   },
   "dependencies": {
     "fast-check": "^4.11.0",

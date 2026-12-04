@@ -1,4 +1,4 @@
-﻿# SPIKE LOG (one line per Kiro call)
+# SPIKE LOG (one line per Kiro call)
 
 | # | task | engine | wall time | credits | result |
 |---|---|---|---|---|---|
@@ -32,3 +32,7 @@
 | handoff5 | merge queue: A, B, V, rerecord, docs, then K/C/P/R only if green by 01:15; final gate; numbers; judge if by 01:30 2026-12-04T23:25:04 | | | | |
 | merge:lane/exorcisms|C:\pg\laneA\.lane-done | merged | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |
 | merge:lane/design|C:\pg\laneB\.lane-done | merged | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |
+| lv-video | call failed (exit 98), attempt 1 | v3 | 3747s | 0 |  |
+| lv-video | call failed (exit 98), attempt 1 | v3 | 2489s | 0 |  |
+| lv-video | main call | v3 | 2489s | 0 | exit 98 |
+| lv-video | KIRO CALL FAILED, moving on | | | | exit 98 |
