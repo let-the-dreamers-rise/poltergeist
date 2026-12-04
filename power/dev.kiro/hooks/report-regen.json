@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Regenerate the haunted report",
+      "description": "A spec task finished: rebuild report/index.html from the latest scan and possessions.",
+      "trigger": "PostTaskExecution",
+      "action": { "type": "command", "command": "npx poltergeist report" },
+      "timeout": 60
+    }
+  ]
+}

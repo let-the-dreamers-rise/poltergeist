@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Canon sync",
+      "description": "The canon changed: make sure src/exorcist/verify.ts still has one check per E-n.",
+      "trigger": "PostFileSave",
+      "matcher": "exorcism-canon\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "exorcism-canon.md changed. Update src/exorcist/verify.ts, src/exorcist/render.ts and tests/exorcist.test.ts so every E-n rule has exactly one check with the same meaning, then run `npx vitest run tests/exorcist.test.ts`. Also copy the file to power/dev.kiro/steering/exorcism-canon.md."
+      }
+    }
+  ]
+}

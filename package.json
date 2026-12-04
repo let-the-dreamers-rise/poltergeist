@@ -1,8 +1,38 @@
 {
   "name": "poltergeist",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "The exorcist for flaky tests: capture the seed that makes a flaky Vitest test fail every time, then let a Kiro agent fix it under six deterministic checks.",
+  "keywords": [
+    "flaky-tests",
+    "flaky",
+    "flakiness",
+    "vitest",
+    "testing",
+    "chaos",
+    "fast-check",
+    "kiro",
+    "exorcist",
+    "nondeterminism"
+  ],
+  "license": "MIT",
   "type": "module",
+  "bin": {
+    "poltergeist": "./bin/poltergeist.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "power",
+    "haunted-demo",
+    "report/demo-data",
+    "!src/**/*.test.ts",
+    "!haunted-demo/.vitest",
+    "!haunted-demo/node_modules",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "vitest run --passWithNoTests",
     "demo": "vitest run --root haunted-demo",
@@ -10,15 +40,14 @@
     "pages": "tsx src/cli.ts report --demo && tsx src/cli.ts report --site",
     "screens": "tsx scripts/screens.ts"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.11",
+  "dependencies": {
     "fast-check": "^4.11.0",
-    "playwright": "^1.65.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
-  "bin": {
-    "poltergeist": "./src/cli.ts"
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Weakening fence",
+      "description": "During an exorcist run (POLTERGEIST_EXORCISM is set), deny any write that removes or loosens an expect(), or adds a skip, a retry or a longer timeout to a test (canon E-4).",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "npx poltergeist fence" },
+      "timeout": 30
+    }
+  ]
+}

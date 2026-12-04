@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { EXORCISM_ENV } from "../hooks/fence.js";
 import type { Possession } from "../possess/types.js";
 import type { CheckResult } from "./types.js";
 
@@ -72,7 +73,7 @@ export interface AgentRun {
 /** Runs `kiro-cli chat --no-interactive --agent exorcist` in `cwd`. Rejects only when the binary cannot start. */
 export function runAgent(binary: string, prompt: string, cwd: string, timeoutMs: number): Promise<AgentRun> {
   return new Promise((resolve, reject) => {
-    const child = spawn(binary, kiroArgs(prompt), { cwd, windowsHide: true, timeout: timeoutMs, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(binary, kiroArgs(prompt), { cwd, env: { ...process.env, [EXORCISM_ENV]: "1" }, windowsHide: true, timeout: timeoutMs, stdio: ["ignore", "pipe", "pipe"] });
     let output = "";
     child.stdout.on("data", (d) => { output += d; });
     child.stderr.on("data", (d) => { output += d; });

@@ -36,9 +36,9 @@ export function renderTry(o: TryOptions): string {
 const ICONS: Array<{ name: string; text: string; svg: string }> = [
   { name: "Specs", text: "Requirements written in EARS form. Each task in tasks.md traces back to one.", svg: `<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>` },
   { name: "Steering", text: "Product, tech, the exorcism canon and this design system, loaded into every agent call.", svg: `<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>` },
-  { name: "Hooks", text: "Verify on save, canon sync, a weakening fence on writes, and report regeneration.", svg: `<path d="M12 3v8"/><path d="M12 11a4 4 0 1 0 4 4"/><path d="M16 15h4"/>` },
+  { name: "Hooks", text: "Verify on save, canon sync, a fence that denies test-weakening writes, and report regeneration.", svg: `<path d="M12 3v8"/><path d="M12 11a4 4 0 1 0 4 4"/><path d="M16 15h4"/>` },
   { name: "Headless exorcist", text: "kiro-cli chat --no-interactive in a git worktree, up to four revisions per ghost.", svg: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 3 2-3 2M13 14h4"/>` },
-  { name: "Power", text: "Being packaged as a Kiro Power: the agent, steering, canon and hooks for any repo.", svg: `<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>` },
+  { name: "Power", text: "The agent, steering, canon and fence in one install: kiro-cli powers install ./power.", svg: `<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>` },
 ];
 
 export function renderKiro(): string {

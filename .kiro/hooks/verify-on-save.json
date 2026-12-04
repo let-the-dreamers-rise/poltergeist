@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify chaos engine on save",
+      "description": "A file under src/chaos or src/exorcist was saved: run the chaos and exorcist self-tests (the planted flakes must be caught, the stable controls never flagged).",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])src[\\\\/](chaos|exorcist)[\\\\/].+\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run tests/chaos.test.ts tests/exorcist.test.ts" },
+      "timeout": 300
+    }
+  ]
+}

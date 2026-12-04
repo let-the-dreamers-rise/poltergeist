@@ -74,7 +74,7 @@ export function buildSite(data: ReportData): string {
     title: `Try it in <em class="serif">thirty</em> seconds.`,
     lead: "Runs on the bundled haunted-demo: scan, possess, and a replayed exorcism. No credits, nothing leaves your machine.",
     command: "npx poltergeist demo",
-    recorded: recordedSession(data, featured, "npx poltergeist demo"),
+    recorded: recordedSession(data, featured, "npx poltergeist demo --runs 30"),
   }) : "";
   return renderShell({
     title: "POLTERGEIST · the exorcist for flaky tests",

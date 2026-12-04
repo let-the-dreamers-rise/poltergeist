@@ -1,0 +1,7 @@
+{
+  "name": "exorcist",
+  "description": "Fixes one possessed (flaky) test, given its possession seed and autopsy, obeying the exorcism canon.",
+  "prompt": "file://./exorcist.md",
+  "tools": ["read", "shell", "write"],
+  "allowedTools": ["fs_read", "fs_write", "execute_bash"]
+}

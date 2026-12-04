@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "poltergeist",
+  "version": "0.1.0",
+  "description": "The exorcist for flaky tests: capture the seed that makes a flaky Vitest test fail every time, then have a Kiro agent fix it under six deterministic checks.",
+  "author": { "name": "POLTERGEIST contributors" },
+  "keywords": ["flaky test", "flaky tests", "flake", "flakiness", "nondeterministic", "intermittent failure", "passed on retry", "vitest", "poltergeist", "exorcise"],
+  "license": "MIT"
+}

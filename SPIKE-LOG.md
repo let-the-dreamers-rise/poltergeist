@@ -16,3 +16,6 @@
 | task5 | GATE GREEN | | | | npm test + tsc pass |
 | task6 | main call | v3 | 3646s | 40.88 | exit 0 |
 | task6 | GATE GREEN | | | | npm test + tsc pass |
+| handoff | old driver stopped after task6, guarded driver takes over 2026-12-04T17:31:55 | | | | |
+| task9 | main call | v3 | 1567s | 15.64 | exit 0 |
+| task9 | GATE GREEN | | | | tests: Duration  255.63s (tests 99%); tsc exit 0 |

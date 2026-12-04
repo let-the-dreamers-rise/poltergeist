@@ -87,7 +87,7 @@ h1, h2, h3, p { margin: 0; }
 .eyebrow { display: flex; align-items: baseline; gap: 14px; font: 500 12px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); }
 .eyebrow .num { font: italic 400 30px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--candle); }
 .badge { display: inline-block; padding: 3px 10px; border: 1px solid var(--hair-2); border-radius: 999px; color: var(--spectral); letter-spacing: .1em; }
-.display { font: 500 clamp(2.25rem, min(7.2vw, calc(54vw / (var(--L, 8) * .6))), 7.5rem)/.95 var(--mono); letter-spacing: -.03em; margin: 22px 0 26px; text-wrap: balance; }
+.display { font: 500 clamp(2.25rem, min(7.2vw, calc(42vw / (var(--L, 8) * .6))), 7.5rem)/.95 var(--mono); letter-spacing: -.03em; margin: 22px 0 26px; text-wrap: balance; }
 .display .l { display: block; }
 .dim { background: linear-gradient(90deg, var(--text) -20%, rgba(236, 235, 230, .18) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { max-width: 52ch; color: var(--text-2); font-size: clamp(16px, 1.25vw, 19px); }
@@ -103,7 +103,7 @@ h1, h2, h3, p { margin: 0; }
 .stat > span { display: block; margin-top: 8px; font: 400 12.5px/1.4 var(--sans); color: var(--text-2); }
 .counter { position: absolute; z-index: 1; left: 50%; top: 13%; transform: translateX(-50%); text-align: center; pointer-events: none; font-family: var(--mono); }
 .counter b { display: block; font-weight: 500; font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: -.04em; line-height: 1; transition: transform .5s var(--ease), color .5s var(--ease); }
-.counter span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-2); }
+.counter span { display: block; margin-top: 12px; text-shadow: 0 0 6px var(--ink-0), 0 0 14px var(--ink-0); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-2); }
 .counter[data-phase="1"] b { color: var(--haunt); } .counter[data-phase="2"] b { color: var(--calm); }
 .counter.snap b { animation: snap .6s var(--ease); }
 @keyframes snap { 0% { transform: scale(1.5); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
