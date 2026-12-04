@@ -1,0 +1,91 @@
+{
+  "report-1440": {
+    "fps": 14.3,
+    "cls": 0.04771630152897253,
+    "shifted": [
+      "NAV.pills",
+      "BUTTON.replay",
+      "I.core"
+    ],
+    "overflow": 0,
+    "landmarks": [],
+    "canvasLabel": "Animated ghost made of test results",
+    "errors": [],
+    "externalRequests": [],
+    "lowContrast": [],
+    "heroContrast": {
+      "1.8": [
+        "b \"30/30\" 3.38 (bg L=0.00)"
+      ],
+      "3.0": [
+        "b \"0/500\" 3.94 (bg L=0.00)"
+      ],
+      "6.0": []
+    }
+  },
+  "report-390": {
+    "fps": 40.7,
+    "cls": 0.03631359113362333,
+    "shifted": [
+      "I.core",
+      "BUTTON.replay"
+    ],
+    "overflow": 0,
+    "landmarks": [],
+    "canvasLabel": "Animated ghost made of test results",
+    "errors": [],
+    "externalRequests": [],
+    "lowContrast": [],
+    "heroContrast": {
+      "1.8": [
+        "b \"30/30\" 3.57 (bg L=0.01)"
+      ],
+      "3.0": [],
+      "6.0": []
+    }
+  },
+  "site-1440": {
+    "fps": 17,
+    "cls": 0.045966118991260504,
+    "shifted": [
+      "I.core",
+      "NAV.pills",
+      "BUTTON.replay"
+    ],
+    "overflow": 0,
+    "landmarks": [],
+    "canvasLabel": "Animated ghost made of test results",
+    "errors": [],
+    "externalRequests": [],
+    "lowContrast": [],
+    "heroContrast": {
+      "1.8": [
+        "b \"30/30\" 3.38 (bg L=0.00)"
+      ],
+      "3.0": [
+        "b \"0/500\" 1.39 (bg L=0.00)"
+      ],
+      "6.0": []
+    }
+  },
+  "site-390": {
+    "fps": 38.7,
+    "cls": 0.0002598391608195268,
+    "shifted": [
+      "BUTTON.replay"
+    ],
+    "overflow": 0,
+    "landmarks": [],
+    "canvasLabel": "Animated ghost made of test results",
+    "errors": [],
+    "externalRequests": [],
+    "lowContrast": [],
+    "heroContrast": {
+      "1.8": [
+        "b \"30/30\" 3.27 (bg L=0.01)"
+      ],
+      "3.0": [],
+      "6.0": []
+    }
+  }
+}

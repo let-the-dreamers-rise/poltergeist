@@ -76,6 +76,19 @@ describe("landing page", () => {
     expect(site).toContain("npx poltergeist demo");
     expect((site.match(/class="panel seed/g) ?? []).length).toBe(1);
   });
+
+  it("gives the ghost its own stage, with the three phases as a rite along its foot", () => {
+    const hero = site.slice(site.indexOf('<section class="hero"'), site.indexOf("</section>"));
+    const copy = hero.indexOf('class="hero-copy"'), stage = hero.indexOf('class="stage"'), stats = hero.indexOf('class="stats"');
+    expect(copy).toBeGreaterThan(0);
+    expect(stage).toBeGreaterThan(copy);
+    expect(stats).toBeGreaterThan(stage);
+    const rite = hero.match(/<ol class="rite"[^>]*>(.*?)<\/ol>/)?.[1] ?? "";
+    expect(rite.match(/<li/g)).toHaveLength(3);
+    expect(rite).toMatch(/haunted<\/span><b>5\/30<\/b>.*possessed<\/span><b>30\/30<\/b>.*exorcised<\/span><b>0\/500<\/b>/);
+    expect(hero).toContain("data-ghost-replay");
+    expect(hero).toContain('class="bloom" aria-hidden="true"');
+  });
 });
 
 describe("report units", () => {

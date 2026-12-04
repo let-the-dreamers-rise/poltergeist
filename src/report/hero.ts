@@ -15,9 +15,11 @@ export interface Hero {
   lines: string[];
   ledeHtml: string;
   stats: HeroStat[];
-  /** Counter shown over the canvas in the haunted, possessed and exorcised phases. */
+  /** The number shown for each phase of the séance: haunted, possessed, exorcised. */
   counts: [string, string, string];
 }
+
+const PHASES = ["haunted", "possessed", "exorcised"] as const;
 
 /** Breaks a test name into at most four display lines of similar length. */
 export function displayLines(name: string): string[] {
@@ -60,17 +62,21 @@ export function renderHero(h: Hero): string {
     return `<span class="l">${cut < 0 ? `<span class="dim">${text}</span>` : `${text.slice(0, cut + 1)}<span class="dim">${text.slice(cut + 1)}</span>`}</span>`;
   }).join("");
   const stats = h.stats.map((s, i) => `<div class="stat rv" role="listitem" style="--i:${i + 3}"><b>${s.valueHtml}</b><span>${esc(s.label)}</span></div>`).join("");
-  return `<section class="hero" id="top" aria-labelledby="hero-title">
-  <canvas id="ghost" role="img" aria-label="Animated ghost made of test results" data-counts='${esc(JSON.stringify(h.counts))}'></canvas>
-  <div class="counter" id="counter" data-phase="0" aria-hidden="true"><b>${esc(h.counts[0])}</b><span>haunted</span></div>
+  const rite = PHASES.map((p, i) => `<li${i === 0 ? ' class="on"' : ""}><span>${String(i + 1).padStart(2, "0")} ${p}</span><b>${esc(h.counts[i])}</b></li>`).join("");
+  return `<section class="hero" id="top" data-phase="0" aria-labelledby="hero-title">
+  <div class="bloom" aria-hidden="true"><i class="warm"></i><i class="haunt"></i><i class="core"></i></div>
+  <canvas id="ghost" role="img" aria-label="Animated ghost made of test results"></canvas>
   <div class="wrap"><div class="hero-grid">
     <div class="hero-copy">
       <p class="eyebrow rv"><span>${esc(h.eyebrow)}</span>${h.badge ? `<span class="badge">${esc(h.badge)}</span>` : ""}</p>
       <h1 class="display rv" id="hero-title" style="--L:${longest};--i:1">${lines}</h1>
       <p class="lede rv" style="--i:2">${h.ledeHtml}</p>
     </div>
+    <div class="stage">
+      <div class="stage-h"><p class="fig">Fig. 1 · the subject</p><button class="replay" type="button" data-ghost-replay>Replay séance ↺</button></div>
+      <ol class="rite" id="rite" data-phase="0" aria-label="Séance phases">${rite}</ol>
+    </div>
     <div class="stats" role="list">${stats}</div>
   </div></div>
-  <button class="replay" type="button" data-ghost-replay>replay séance ↺</button>
 </section>`;
 }
