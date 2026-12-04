@@ -1,0 +1,23 @@
+﻿ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé POLTERGEIST ┬╖ possess captures payment before sending the receipt ┬╖ haunted-demo Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+searching the chaos space with fast-check (seed 1, up to 60 probes)
+
+  Γ£ù found   probe  2  seed=0 randomSeed=0 shuffleOrder=true timerJitterMs=27 clockOffsetMs=19964246
+  Γåô shrunk  probe  3  drop shuffleOrder
+  Γåô shrunk  probe  5  drop clockOffsetMs
+
+confirming the seed 30 times, then comparing with the original runs
+
+before  ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓÿáΓûêΓÿáΓûêΓûêΓûêΓûêΓûêΓûêΓÿáΓûêΓûêΓÿáΓûêΓûêΓûêΓûêΓÿáΓûêΓûêΓûêΓûê  5 in 30  random chaos: the ghost
+after   ΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿá  30 in 30 possession seed: the bug
+
+possession seed  seed=0 randomSeed=0 timerJitterMs=27
+failure          expected [ 'receipt-sent', 'payment-captured' ] to deeply equal [ 'payment-captured', 'receipt-sent' ]
+
+Γ£ù POSSESSED: the seed fails 30 of 30 runs (E-1 met)
+
+wrote .poltergeist\possessions\timer-race--captures-payment-before-sending-the-receipt\possession.json
+wrote .poltergeist\possessions\timer-race--captures-payment-before-sending-the-receipt\autopsy.md
+replay: npx poltergeist replay .poltergeist/possessions/timer-race--captures-payment-before-sending-the-receipt/possession.json

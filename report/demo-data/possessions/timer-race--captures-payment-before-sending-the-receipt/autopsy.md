@@ -1,7 +1,7 @@
 # Autopsy: captures payment before sending the receipt
 
 Test file: `tests/timer-race.test.ts`. The possession seed fails 30 of 30 runs.
-Replay: `npx poltergeist replay report/demo-data/possessions/timer-race--captures-payment-before-sending-the-receipt/possession.json`
+Replay: `npx poltergeist replay .poltergeist/possessions/timer-race--captures-payment-before-sending-the-receipt/possession.json`
 
 ## Timeline
 

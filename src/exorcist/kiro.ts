@@ -53,7 +53,7 @@ export function buildPrompt(input: PromptInput): string {
   const parts = [
     `You are the exorcist. Fix the flaky test "${p.target.fullName}" in ${p.target.file}. The project is ${input.projectDir}; work only there and do not commit.`,
     `Canon (checked by deterministic code, not by you): the possession seed must pass 30 of 30 runs, 500 random chaos seeds and the full suite must pass, no assertion may be removed or loosened, no skip, retry or longer timeout may be added, you may only touch the files named in the autopsy (and what they import), and you must add a regression test named <test>.possessed.test.ts next to the flaky test that pins the possession seed and runs in under 2 seconds.`,
-    `Fix the root cause. Do not mask it. When you think you are done, you may run the verifier (it takes a few minutes): ${input.verifyCommand}`,
+    `Write files as UTF-8 without a byte order mark and keep each file's existing line endings. Fix the root cause. Do not mask it. When you think you are done, you may run the verifier (it takes a few minutes): ${input.verifyCommand}`,
     `possession.json:\n\`\`\`json\n${input.possessionJson.trim()}\n\`\`\``,
     `autopsy.md:\n\`\`\`markdown\n${input.autopsy.trim()}\n\`\`\``,
   ];

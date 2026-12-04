@@ -11,7 +11,7 @@
     "randomSeed": 0,
     "shuffleOrder": true
   },
-  "createdAt": 1796382030882,
+  "createdAt": 1796387701976,
   "failure": {
     "kind": "error",
     "message": "catalog not loaded",
@@ -38,5 +38,5 @@
     "probes": 9,
     "shrinkSteps": 4
   },
-  "replay": "npx poltergeist replay report/demo-data/possessions/order-dependence--catalog-prices-a-vip-seat/possession.json"
+  "replay": "npx poltergeist replay .poltergeist/possessions/order-dependence--catalog-prices-a-vip-seat/possession.json"
 }

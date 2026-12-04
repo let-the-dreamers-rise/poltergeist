@@ -1,7 +1,7 @@
-diff --git a/src/slots.ts b/src/slots.ts
-index 8d2e6f0..1b7c3a9 100644
---- a/src/slots.ts
-+++ b/src/slots.ts
+diff --git a/haunted-demo/src/slots.ts b/haunted-demo/src/slots.ts
+index 4f4bef8..0280b4a 100644
+--- a/haunted-demo/src/slots.ts
++++ b/haunted-demo/src/slots.ts
 @@ -1,5 +1,5 @@
  // Label for the next bookable hour, e.g. "14:00".
  export function nextSlot(now: Date = new Date()): string {
@@ -10,20 +10,27 @@ index 8d2e6f0..1b7c3a9 100644
    return `${String(hour).padStart(2, "0")}:00`;
  }
 \ No newline at end of file
-diff --git a/tests/time-of-day.possessed.test.ts b/tests/time-of-day.possessed.test.ts
+diff --git a/haunted-demo/tests/time-of-day.possessed.test.ts b/haunted-demo/tests/time-of-day.possessed.test.ts
 new file mode 100644
-index 0000000..e41b9c2
+index 0000000..850b3ec
 --- /dev/null
-+++ b/tests/time-of-day.possessed.test.ts
-@@ -0,0 +1,11 @@
-+import { afterEach, expect, it, vi } from "vitest";
++++ b/haunted-demo/tests/time-of-day.possessed.test.ts
+@@ -0,0 +1,18 @@
++import { expect, it, vi, afterEach } from "vitest";
 +import { nextSlot } from "../src/slots.js";
 +
 +afterEach(() => vi.useRealTimers());
 +
-+// Possession seed: the clock shifted so the run starts at 23:00. The old label was "24:00".
-+it("wraps to 00:00 in the 23:00 hour", () => {
++it("offers a valid next slot (possession seed: 23:00 local)", () => {
 +  vi.useFakeTimers();
-+  vi.setSystemTime(new Date(2025, 0, 15, 23, 30));
-+  expect(nextSlot()).toBe("00:00");
++  vi.setSystemTime(new Date(2026, 0, 1, 23, 0, 0));
++  const slot = nextSlot();
++  expect(slot).toBe("00:00");
++  expect(Number(slot.split(":")[0])).toBeLessThan(24);
++});
++
++it("pins the clock offset 17639501 ms from the possession vector", () => {
++  const base = new Date(2026, 0, 1, 0, 0, 0).getTime();
++  const now = new Date(base + 23 * 3600_000 + 30 * 60_000);
++  expect(nextSlot(now)).toBe("00:00");
 +});

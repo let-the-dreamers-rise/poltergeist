@@ -6,6 +6,9 @@ export interface FileDiff {
   removed: string[];
 }
 
+/** Some Windows editors and agents write a UTF-8 byte order mark; it is not part of the code, so it is dropped from compared lines. */
+const withoutBom = (line: string): string => line.replace(/^\uFEFF/, "");
+
 /** Parses `git diff` output into per-file added and removed lines. */
 export function parseDiff(text: string): FileDiff[] {
   const files: FileDiff[] = [];
@@ -26,9 +29,9 @@ export function parseDiff(text: string): FileDiff[] {
     } else if (line.startsWith("@@")) {
       inHunk = true;
     } else if (inHunk && line.startsWith("+")) {
-      current.added.push(line.slice(1));
+      current.added.push(withoutBom(line.slice(1)));
     } else if (inHunk && line.startsWith("-")) {
-      current.removed.push(line.slice(1));
+      current.removed.push(withoutBom(line.slice(1)));
     }
   }
   return files;

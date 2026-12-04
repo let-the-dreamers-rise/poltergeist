@@ -10,7 +10,7 @@
     "seed": 0,
     "randomSeed": 29368
   },
-  "createdAt": 1796382335073,
+  "createdAt": 1796387907233,
   "failure": {
     "kind": "error",
     "message": "promise rejected \"Error: timeout\" instead of resolving",
@@ -32,5 +32,5 @@
     "probes": 24,
     "shrinkSteps": 3
   },
-  "replay": "npx poltergeist replay report/demo-data/possessions/network-latency--reads-seat-availability/possession.json"
+  "replay": "npx poltergeist replay .poltergeist/possessions/network-latency--reads-seat-availability/possession.json"
 }

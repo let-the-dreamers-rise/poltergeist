@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "possession": "unseeded-random--gives-20-bookings-unique-ids",
-  "branch": "exorcist/unseeded-random--gives-20-bookings-unique-ids",
+  "possession": "timer-race--captures-payment-before-sending-the-receipt",
+  "branch": "exorcist/timer-race--captures-payment-before-sending-the-receipt",
   "revisions": 1,
   "checks": [
     {
@@ -21,7 +21,7 @@
     {
       "id": "E-3",
       "pass": true,
-      "evidence": "500 chaos vectors: 0 failed (sample seed 1830412); full suite: 14 tests, 0 failed, 5 other known ghosts ignored"
+      "evidence": "500 chaos vectors: 0 failed (sample seed 1189583782); full suite: 16 tests, 0 failed, 1 other known ghost ignored"
     },
     {
       "id": "E-4",
@@ -31,12 +31,12 @@
     {
       "id": "E-5",
       "pass": true,
-      "evidence": "changed src/ids.ts, tests/unseeded-random.possessed.test.ts; all inside the autopsy scope"
+      "evidence": "changed src/checkout.ts, tests/timer-race.possessed.test.ts; all inside the autopsy scope"
     },
     {
       "id": "E-6",
       "pass": true,
-      "evidence": "tests/unseeded-random.possessed.test.ts pins random seed 65580 and runs in 6 ms"
+      "evidence": "tests/timer-race.possessed.test.ts pins no seed values and runs in 16 ms"
     }
   ],
   "before": {
@@ -47,7 +47,7 @@
     "failures": 0,
     "runs": 30
   },
-  "durationMs": 412300,
+  "durationMs": 418549,
   "patch": "exorcism.patch",
-  "createdAt": "2026-07-14T09:41:00.000Z"
+  "createdAt": "2026-12-04T13:03:43.416Z"
 }

@@ -29,7 +29,7 @@ describe("report built from the bundled fixtures", () => {
     expect(s.possessed).toBe(6);
     expect(s.exorcised).toBe(3);
     expect(s.weakened).toBe(0);
-    expect(html).toContain("2/30");
+    expect(html).toContain("5/30");
     expect(html).toContain("0/500");
     expect(html).toContain("6/6");
   });

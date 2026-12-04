@@ -1,7 +1,7 @@
 # Autopsy: reads seat availability
 
 Test file: `tests/network-latency.test.ts`. The possession seed fails 30 of 30 runs.
-Replay: `npx poltergeist replay report/demo-data/possessions/network-latency--reads-seat-availability/possession.json`
+Replay: `npx poltergeist replay .poltergeist/possessions/network-latency--reads-seat-availability/possession.json`
 
 ## Timeline
 

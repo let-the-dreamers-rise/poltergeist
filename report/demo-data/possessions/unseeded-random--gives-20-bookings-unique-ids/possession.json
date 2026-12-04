@@ -10,7 +10,7 @@
     "seed": 0,
     "randomSeed": 65580
   },
-  "createdAt": 1796382558879,
+  "createdAt": 1796387763194,
   "failure": {
     "kind": "assertion",
     "message": "expected 19 to be 20 // Object.is equality",
@@ -34,5 +34,5 @@
     "probes": 26,
     "shrinkSteps": 5
   },
-  "replay": "npx poltergeist replay report/demo-data/possessions/unseeded-random--gives-20-bookings-unique-ids/possession.json"
+  "replay": "npx poltergeist replay .poltergeist/possessions/unseeded-random--gives-20-bookings-unique-ids/possession.json"
 }

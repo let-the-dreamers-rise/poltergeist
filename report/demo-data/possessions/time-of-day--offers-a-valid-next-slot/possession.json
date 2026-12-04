@@ -9,9 +9,9 @@
   "vector": {
     "seed": 0,
     "randomSeed": 0,
-    "clockOffsetMs": 23203754
+    "clockOffsetMs": 17639501
   },
-  "createdAt": 1796382196246,
+  "createdAt": 1796387760499,
   "failure": {
     "kind": "assertion",
     "message": "expected 24 to be less than 24",
@@ -35,5 +35,5 @@
     "probes": 7,
     "shrinkSteps": 5
   },
-  "replay": "npx poltergeist replay report/demo-data/possessions/time-of-day--offers-a-valid-next-slot/possession.json"
+  "replay": "npx poltergeist replay .poltergeist/possessions/time-of-day--offers-a-valid-next-slot/possession.json"
 }

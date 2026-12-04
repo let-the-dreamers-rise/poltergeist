@@ -7,7 +7,7 @@
       "seed": 1000004,
       "randomSeed": 11451,
       "shuffleOrder": true,
-      "clockOffsetMs": 47564788,
+      "clockOffsetMs": 41770133,
       "fetchLatencyMs": [
         2,
         40
@@ -17,7 +17,7 @@
       "seed": 1007923,
       "randomSeed": 671621,
       "shuffleOrder": true,
-      "clockOffsetMs": 25184780,
+      "clockOffsetMs": 19390123,
       "fetchLatencyMs": [
         1,
         35
@@ -38,7 +38,7 @@
       "seed": 1031680,
       "randomSeed": 743311,
       "timerJitterMs": 10,
-      "clockOffsetMs": 56444780,
+      "clockOffsetMs": 50650123,
       "fetchLatencyMs": [
         10,
         28
@@ -47,7 +47,7 @@
     {
       "seed": 1039599,
       "randomSeed": 390024,
-      "clockOffsetMs": 23864780,
+      "clockOffsetMs": 18070123,
       "fetchLatencyMs": [
         1,
         31
@@ -57,13 +57,13 @@
       "seed": 1047518,
       "randomSeed": 19653,
       "timerJitterMs": 22,
-      "clockOffsetMs": 60524780
+      "clockOffsetMs": 54730123
     },
     {
       "seed": 1055437,
       "randomSeed": 624578,
       "shuffleOrder": true,
-      "clockOffsetMs": 25784780
+      "clockOffsetMs": 19990123
     },
     {
       "seed": 1063356,
@@ -76,7 +76,7 @@
       "randomSeed": 604925,
       "shuffleOrder": true,
       "timerJitterMs": 12,
-      "clockOffsetMs": 24704780
+      "clockOffsetMs": 18910122
     },
     {
       "seed": 1079194,
@@ -99,7 +99,7 @@
       "randomSeed": 698349,
       "shuffleOrder": true,
       "timerJitterMs": 6,
-      "clockOffsetMs": 26564780,
+      "clockOffsetMs": 20770122,
       "fetchLatencyMs": [
         6,
         40
@@ -110,14 +110,14 @@
       "randomSeed": 896411,
       "shuffleOrder": true,
       "timerJitterMs": 8,
-      "clockOffsetMs": 46904780
+      "clockOffsetMs": 41110122
     },
     {
       "seed": 1110870,
       "randomSeed": 255650,
       "shuffleOrder": true,
       "timerJitterMs": 12,
-      "clockOffsetMs": 24344780,
+      "clockOffsetMs": 18550122,
       "fetchLatencyMs": [
         0,
         27
@@ -137,7 +137,7 @@
       "seed": 1134627,
       "randomSeed": 665732,
       "timerJitterMs": 20,
-      "clockOffsetMs": 26324780,
+      "clockOffsetMs": 20530122,
       "fetchLatencyMs": [
         0,
         14
@@ -147,7 +147,7 @@
       "seed": 1142546,
       "randomSeed": 822755,
       "shuffleOrder": true,
-      "clockOffsetMs": 25124780,
+      "clockOffsetMs": 19330122,
       "fetchLatencyMs": [
         6,
         22
@@ -164,7 +164,7 @@
       "randomSeed": 669437,
       "shuffleOrder": true,
       "timerJitterMs": 14,
-      "clockOffsetMs": 79364780,
+      "clockOffsetMs": 73570122,
       "fetchLatencyMs": [
         4,
         26
@@ -180,13 +180,13 @@
       "seed": 1174222,
       "randomSeed": 913635,
       "shuffleOrder": true,
-      "clockOffsetMs": 79364780
+      "clockOffsetMs": 73570122
     },
     {
       "seed": 1182141,
       "randomSeed": 246089,
       "timerJitterMs": 23,
-      "clockOffsetMs": 27044780,
+      "clockOffsetMs": 21250122,
       "fetchLatencyMs": [
         1,
         17
@@ -197,13 +197,13 @@
       "randomSeed": 355662,
       "shuffleOrder": true,
       "timerJitterMs": 5,
-      "clockOffsetMs": 70244780
+      "clockOffsetMs": 64450122
     },
     {
       "seed": 1197979,
       "randomSeed": 133981,
       "timerJitterMs": 30,
-      "clockOffsetMs": 23804780
+      "clockOffsetMs": 18010122
     },
     {
       "seed": 1205898,
@@ -217,7 +217,7 @@
       "seed": 1213817,
       "randomSeed": 746266,
       "shuffleOrder": true,
-      "clockOffsetMs": 47324780
+      "clockOffsetMs": 41530122
     },
     {
       "seed": 1221736,
@@ -381,14 +381,14 @@
         "fail",
         "pass",
         "pass",
-        "skip",
+        "pass",
         "pass",
         "pass",
         "pass",
         "pass"
       ],
       "failures": 8,
-      "failureRate": 0.27586206896551724,
+      "failureRate": 0.26666666666666666,
       "verdict": "HAUNTED"
     },
     {

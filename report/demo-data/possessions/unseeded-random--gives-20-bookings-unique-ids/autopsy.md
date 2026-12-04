@@ -1,7 +1,7 @@
 # Autopsy: gives 20 bookings unique ids
 
 Test file: `tests/unseeded-random.test.ts`. The possession seed fails 30 of 30 runs.
-Replay: `npx poltergeist replay report/demo-data/possessions/unseeded-random--gives-20-bookings-unique-ids/possession.json`
+Replay: `npx poltergeist replay .poltergeist/possessions/unseeded-random--gives-20-bookings-unique-ids/possession.json`
 
 ## Timeline
 

@@ -1,7 +1,7 @@
 # Autopsy: shared cart starts empty
 
 Test file: `tests/shared-state-leak.test.ts`. The possession seed fails 30 of 30 runs.
-Replay: `npx poltergeist replay report/demo-data/possessions/shared-state-leak--shared-cart-starts-empty/possession.json`
+Replay: `npx poltergeist replay .poltergeist/possessions/shared-state-leak--shared-cart-starts-empty/possession.json`
 
 ## Timeline
 

@@ -11,7 +11,7 @@
     "randomSeed": 0,
     "timerJitterMs": 27
   },
-  "createdAt": 1796382492221,
+  "createdAt": 1796387835754,
   "failure": {
     "kind": "assertion",
     "message": "expected [ 'receipt-sent', 'payment-captured' ] to deeply equal [ 'payment-captured', 'receipt-sent' ]",
@@ -35,5 +35,5 @@
     "probes": 6,
     "shrinkSteps": 2
   },
-  "replay": "npx poltergeist replay report/demo-data/possessions/timer-race--captures-payment-before-sending-the-receipt/possession.json"
+  "replay": "npx poltergeist replay .poltergeist/possessions/timer-race--captures-payment-before-sending-the-receipt/possession.json"
 }

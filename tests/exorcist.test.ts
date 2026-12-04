@@ -40,6 +40,11 @@ describe("diff parsing", () => {
     expect(files[1]!.added[0]).toContain("import");
   });
 
+  it("ignores a byte order mark at the start of a line", () => {
+    const [f] = parseDiff(modify("a.ts", ["a"], ["\uFEFFimport x;"]));
+    expect(f!.added).toEqual(["import x;"]);
+  });
+
   it("does not mistake a removed line starting with dashes for a file header", () => {
     const [f] = parseDiff(modify("a.ts", ["-- sql comment"], ["x"]));
     expect(f!.removed).toEqual(["-- sql comment"]);
@@ -169,6 +174,7 @@ describe("kiro-cli", () => {
     expect(first).toContain('{"seed":1}');
     expect(first).toContain("# Autopsy");
     expect(first).not.toContain("rejected");
+    expect(first).toContain("without a byte order mark");
     const rejected: CheckResult[] = [{ id: "E-4", pass: false, evidence: "skip/only added" }];
     expect(buildPrompt({ ...base, rejected })).toContain("- E-4: skip/only added");
   });

@@ -1,0 +1,55 @@
+diff --git a/haunted-demo/src/checkout.ts b/haunted-demo/src/checkout.ts
+index 566b2bb..be0ce81 100644
+--- a/haunted-demo/src/checkout.ts
++++ b/haunted-demo/src/checkout.ts
+@@ -1,12 +1,12 @@
+-export interface Result { events: string[] }
++﻿export interface Result { events: string[] }
+ 
+-// Payment capture takes a variable time (simulated gateway). The receipt
+-// is sent after a fixed 10ms, on the assumption that payment is done by then.
+-export function checkout(): Promise<Result> {
++// Payment capture takes a variable time (simulated gateway). The receipt is
++// only sent once the capture has finished, so the order never depends on timing.
++export async function checkout(): Promise<Result> {
+   const events: string[] = [];
+-  const capture = new Promise<void>((resolve) =>
++  await new Promise<void>((resolve) =>
+     setTimeout(() => { events.push("payment-captured"); resolve(); }, 5 + Math.random() * 6));
+-  const receipt = new Promise<void>((resolve) =>
+-    setTimeout(() => { events.push("receipt-sent"); resolve(); }, 10));
+-  return Promise.all([capture, receipt]).then(() => ({ events }));
+-}
+\ No newline at end of file
++  await new Promise<void>((resolve) =>
++    setTimeout(() => { events.push("receipt-sent"); resolve(); }, 0));
++  return { events };
++}
+diff --git a/haunted-demo/tests/timer-race.possessed.test.ts b/haunted-demo/tests/timer-race.possessed.test.ts
+new file mode 100644
+index 0000000..b576d8a
+--- /dev/null
++++ b/haunted-demo/tests/timer-race.possessed.test.ts
+@@ -0,0 +1,22 @@
++﻿import { afterEach, expect, it, vi } from "vitest";
++import { checkout } from "../src/checkout.js";
++
++// Possession seed: seed 0, randomSeed 0, timerJitterMs 27.
++// Math.random is pinned to 0 (seed 0) and every timer is delayed by the 27 ms jitter.
++const JITTER_MS = 27;
++
++afterEach(() => {
++  vi.useRealTimers();
++  vi.restoreAllMocks();
++});
++
++it.each([0, 0.5, 0.999])("captures payment before sending the receipt (random %s, jitter 27ms)", async (r) => {
++  vi.useFakeTimers();
++  vi.spyOn(Math, "random").mockReturnValue(r);
++  const realSetTimeout = globalThis.setTimeout;
++  vi.spyOn(globalThis, "setTimeout").mockImplementation(((fn: () => void, ms?: number) =>
++    realSetTimeout(fn, (ms ?? 0) + JITTER_MS)) as typeof setTimeout);
++  const pending = checkout();
++  await vi.runAllTimersAsync();
++  expect((await pending).events).toEqual(["payment-captured", "receipt-sent"]);
++});

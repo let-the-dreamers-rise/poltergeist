@@ -1,31 +1,39 @@
-diff --git a/tests/order-dependence.test.ts b/tests/order-dependence.test.ts
-index 61d0b3e..c4a92f1 100644
---- a/tests/order-dependence.test.ts
-+++ b/tests/order-dependence.test.ts
-@@ -1,5 +1,9 @@
--import { describe, expect, it } from "vitest";
-+import { beforeEach, describe, expect, it } from "vitest";
- import { loadCatalog, priceOf } from "../src/catalog.js";
+diff --git a/haunted-demo/src/catalog.ts b/haunted-demo/src/catalog.ts
+index 5f902ac..19f4bf9 100644
+--- a/haunted-demo/src/catalog.ts
++++ b/haunted-demo/src/catalog.ts
+@@ -1,4 +1,4 @@
+-// Seat catalog, loaded lazily into module state.
++﻿// Seat catalog, loaded lazily into module state on first use.
+ let prices: Map<string, number> | null = null;
  
- describe("catalog", () => {
-+  beforeEach(() => {
-+    loadCatalog();
-+  });
-+
-   it("loads the catalog", () => {
-diff --git a/tests/order-dependence.possessed.test.ts b/tests/order-dependence.possessed.test.ts
+ export function loadCatalog(): void {
+@@ -6,8 +6,8 @@ export function loadCatalog(): void {
+ }
+ 
+ export function priceOf(sku: string): number {
+-  if (!prices) throw new Error("catalog not loaded");
+-  const price = prices.get(sku);
++  if (!prices) loadCatalog();
++  const price = prices!.get(sku);
+   if (price === undefined) throw new Error(`unknown sku ${sku}`);
+   return price;
+-}
+\ No newline at end of file
++}
+diff --git a/haunted-demo/tests/order-dependence.possessed.test.ts b/haunted-demo/tests/order-dependence.possessed.test.ts
 new file mode 100644
-index 0000000..a7d3e05
+index 0000000..e1e4386
 --- /dev/null
-+++ b/tests/order-dependence.possessed.test.ts
++++ b/haunted-demo/tests/order-dependence.possessed.test.ts
 @@ -0,0 +1,10 @@
-+import { beforeEach, expect, it } from "vitest";
-+import { loadCatalog, priceOf } from "../src/catalog.js";
++﻿import { describe, expect, it } from "vitest";
++import { priceOf } from "../src/catalog.js";
 +
-+// Possession seed: test order shuffled with seed 0 ran "prices a vip seat" before the catalog was loaded.
-+// This file holds that one test, so it always runs first.
-+beforeEach(() => loadCatalog());
-+
-+it("prices a vip seat when it runs first", () => {
-+  expect(priceOf("vip")).toBe(120);
++// Regression for "catalog prices a vip seat": possession seed 0, randomSeed 0, shuffleOrder true.
++// Under that seed the vip test runs first, before anything has loaded the catalog.
++describe("catalog (possession seed 0)", () => {
++  it("prices a vip seat when it runs first, without loadCatalog()", () => {
++    expect(priceOf("vip")).toBe(120);
++  });
 +});

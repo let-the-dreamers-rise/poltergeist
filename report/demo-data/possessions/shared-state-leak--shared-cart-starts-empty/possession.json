@@ -10,7 +10,7 @@
     "seed": 0,
     "randomSeed": 0
   },
-  "createdAt": 1796382118889,
+  "createdAt": 1796387846623,
   "failure": {
     "kind": "assertion",
     "message": "expected 2 to be +0 // Object.is equality",
@@ -34,5 +34,5 @@
     "probes": 10,
     "shrinkSteps": 5
   },
-  "replay": "npx poltergeist replay report/demo-data/possessions/shared-state-leak--shared-cart-starts-empty/possession.json"
+  "replay": "npx poltergeist replay .poltergeist/possessions/shared-state-leak--shared-cart-starts-empty/possession.json"
 }

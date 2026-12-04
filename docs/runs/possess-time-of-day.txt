@@ -1,0 +1,26 @@
+﻿ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé POLTERGEIST ┬╖ possess offers a valid next slot ┬╖ haunted-demo Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+searching the chaos space with fast-check (seed 1, up to 60 probes)
+
+  Γ£ù found   probe  1  seed=99985 randomSeed=0 shuffleOrder=true timerJitterMs=4 clockOffsetMs=17939501 fetchLatencyMs=[3,27]
+  Γåô shrunk  probe  2  seed 99985 ΓåÆ 0
+  Γåô shrunk  probe  3  drop shuffleOrder
+  Γåô shrunk  probe  4  drop timerJitterMs
+  Γåô shrunk  probe  6  clockOffsetMs 17939501 ΓåÆ 17639501
+  Γåô shrunk  probe  7  drop fetchLatencyMs
+
+confirming the seed 30 times, then comparing with the original runs
+
+before  ΓûêΓÿáΓûêΓûêΓûêΓÿáΓûêΓÿáΓûêΓÿáΓûêΓûêΓÿáΓûêΓÿáΓûêΓûêΓÿáΓÿáΓûêΓûêΓûêΓûêΓÿáΓûêΓÿáΓûêΓûêΓûêΓûê  10 in 30 random chaos: the ghost
+after   ΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿáΓÿá  30 in 30 possession seed: the bug
+
+possession seed  seed=0 randomSeed=0 clockOffsetMs=17639501
+failure          expected 24 to be less than 24
+
+Γ£ù POSSESSED: the seed fails 30 of 30 runs (E-1 met)
+
+wrote .poltergeist\possessions\time-of-day--offers-a-valid-next-slot\possession.json
+wrote .poltergeist\possessions\time-of-day--offers-a-valid-next-slot\autopsy.md
+replay: npx poltergeist replay .poltergeist/possessions/time-of-day--offers-a-valid-next-slot/possession.json

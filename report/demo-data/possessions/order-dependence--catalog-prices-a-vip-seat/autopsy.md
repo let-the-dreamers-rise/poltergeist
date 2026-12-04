@@ -1,7 +1,7 @@
 # Autopsy: catalog prices a vip seat
 
 Test file: `tests/order-dependence.test.ts`. The possession seed fails 30 of 30 runs.
-Replay: `npx poltergeist replay report/demo-data/possessions/order-dependence--catalog-prices-a-vip-seat/possession.json`
+Replay: `npx poltergeist replay .poltergeist/possessions/order-dependence--catalog-prices-a-vip-seat/possession.json`
 
 ## Timeline
 

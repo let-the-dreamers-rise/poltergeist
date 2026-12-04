@@ -1,7 +1,7 @@
 # Autopsy: offers a valid next slot
 
 Test file: `tests/time-of-day.test.ts`. The possession seed fails 30 of 30 runs.
-Replay: `npx poltergeist replay report/demo-data/possessions/time-of-day--offers-a-valid-next-slot/possession.json`
+Replay: `npx poltergeist replay .poltergeist/possessions/time-of-day--offers-a-valid-next-slot/possession.json`
 
 ## Timeline
 

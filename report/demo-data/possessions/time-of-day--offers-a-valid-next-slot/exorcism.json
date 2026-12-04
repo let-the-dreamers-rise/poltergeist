@@ -21,7 +21,7 @@
     {
       "id": "E-3",
       "pass": true,
-      "evidence": "500 chaos vectors: 0 failed (sample seed 7741203); full suite: 14 tests, 0 failed, 5 other known ghosts ignored"
+      "evidence": "500 chaos vectors: 0 failed (sample seed 2012114882); full suite: 15 tests, 0 failed, 1 other known ghost ignored"
     },
     {
       "id": "E-4",
@@ -36,7 +36,7 @@
     {
       "id": "E-6",
       "pass": true,
-      "evidence": "tests/time-of-day.possessed.test.ts pins a fixed clock and runs in 5 ms"
+      "evidence": "tests/time-of-day.possessed.test.ts pins a fixed clock and runs in 38 ms"
     }
   ],
   "before": {
@@ -47,7 +47,7 @@
     "failures": 0,
     "runs": 30
   },
-  "durationMs": 538100,
+  "durationMs": 432178,
   "patch": "exorcism.patch",
-  "createdAt": "2026-07-14T09:41:00.000Z"
+  "createdAt": "2026-12-04T12:55:43.067Z"
 }
