@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { newFileDiff, parseDiff } from "../src/exorcist/diff.js";
+import { changesOutside, git } from "../src/exorcist/git.js";
 import { buildPrompt, findKiroCli, kiroArgs } from "../src/exorcist/kiro.js";
 import { renderChecks, renderVerdict } from "../src/exorcist/render.js";
 import { replayExorcism } from "../src/exorcist/runner.js";
@@ -84,6 +85,14 @@ describe("E-4: the test is not weakened", () => {
     const c = checkE4(parseDiff(modify("vitest.config.ts", ["  test: {"], ["  test: { retry: 3,"])));
     expect(c.pass).toBe(false);
     expect(c.evidence).toContain("retry added");
+    expect(checkE4(parseDiff(modify(TEST, ["});"], ["}, { repeats: 5 });"]))).pass).toBe(false);
+    expect(checkE4(parseDiff(modify(TEST, [], ["jest.retryTimes(3);"]))).pass).toBe(false);
+  });
+
+  it("does not read retry words in comments as a retry (live unseeded-random run, revision 1)", () => {
+    const comment = "// Ids are drawn from a shuffled pool of all 1000 values, so no id repeats";
+    const lines = [comment, " * retries are not needed", "const pool = shuffle(ids); // no retry here"];
+    expect(checkE4(parseDiff(modify("src/ids.ts", [], lines)))).toMatchObject({ pass: true });
   });
 
   it("rejects a longer timeout, and a new one", () => {
@@ -129,6 +138,27 @@ describe("E-5: only autopsy files change", () => {
   it("does not let the fix widen its own scope", () => {
     const widened = allowedFiles(autopsyFiles(AUTOPSY, TEST), () => IDS_TEST_SOURCE, (f) => f === "src/ids.ts" || f === "src/cart.ts");
     expect(widened.has("src/cart.ts")).toBe(false);
+  });
+
+  it("rejects a file written outside the project directory (live unseeded-random run wrote src/ids.ts at the repo root)", () => {
+    const c = checkE5(parseDiff(goodFix), allowed, ["src/ids.ts"]);
+    expect(c.pass).toBe(false);
+    expect(c.evidence).toBe("touched files outside the project directory: src/ids.ts");
+  });
+
+  it("lists repository changes outside the project directory", async () => {
+    const repo = mkdtempSync(path.join(tmpdir(), "poltergeist-e5-"));
+    try {
+      await git(repo, ["init", "-q"]);
+      mkdirSync(path.join(repo, "demo", "src"), { recursive: true });
+      mkdirSync(path.join(repo, "src"));
+      writeFileSync(path.join(repo, "demo", "src", "ids.ts"), "x");
+      writeFileSync(path.join(repo, "src", "ids.ts"), "x");
+      expect(await changesOutside(repo, "demo")).toEqual(["src/ids.ts"]);
+      expect(await changesOutside(repo, "")).toEqual([]);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
   });
 });
 

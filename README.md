@@ -161,7 +161,7 @@ failure          expected 24 to be less than 24
 ### Real output: `exorcise`, with a live Kiro call (`docs/runs/exorcise-time-of-day.txt`)
 
 ```
-  worktree C:\Users\...\Temp\poltergeist-wt-4NV67F\tree on branch exorcist/time-of-day--offers-a-valid-next-slot (base 43ab73a)
+  worktree <tmp>/poltergeist-wt-4NV67F/tree on branch exorcist/time-of-day--offers-a-valid-next-slot (base 43ab73a)
   E-1 pass: seed fails 30 of 30 runs before the fix (needs 29)
   revision 1/4: asking the exorcist agent
   E-1 pass: seed fails 30 of 30 runs before the fix (needs 29)

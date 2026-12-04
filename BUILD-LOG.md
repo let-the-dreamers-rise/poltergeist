@@ -107,3 +107,13 @@ The tracked and untracked files (no `node_modules`, no `.poltergeist`) were copi
 A self-test flake found during the final run: `tests/possess.test.ts` expected the time-of-day possession to keep `clockOffsetMs`. The final run started at 23:00 local time, when the real clock alone breaks `nextSlot`, so the shrinker correctly dropped the clock shift. The test now expects no perturbation during the 23rd hour.
 
 Open item seen in the last `npx poltergeist demo` (41.4 s, run at 23:xx): when the real clock already breaks a test, the shrinker drops `clockOffsetMs`, so the possession seed (`seed=0 randomSeed=0`) reproduces 30/30 only during that hour. A seed that should hold at any time of day would need the clock pinned instead of dropped. Not fixed in this step.
+
+## Merge of lane/exorcisms into main
+
+Conflicts in `src/chaos/index.ts`, `src/chaos/runner.ts`, `src/possess/probe.ts` and `STATUS.txt`, resolved by hand (no subagents: four small, interdependent hunks).
+
+- Kept main's warm engine pool, `closePool`, `ENGINE_ENV`, `parseJsonReport` and `urgent` probes.
+- Kept the lane's `HarnessError` and `rerunOnHarnessError`: Vitest timeouts and missing JSON reports in the one-process-per-run path now throw `HarnessError`, and probes rerun them up to 3 times. Test failures are never retried.
+- `STATUS.txt` takes the lane's run status. The lane's `.tb-test.txt` and `.tb-tsc.txt` scratch logs were dropped from the merge.
+- Replaced the user-profile worktree path in `docs/runs/exorcise-shared-state-leak.txt` and `README.md` with `<tmp>/…`, so `tests/hygiene.test.ts` passes.
+- Regenerated `report/index.html` and `site/index.html` with `poltergeist report --demo` and `--site`.

@@ -17,7 +17,8 @@ export function expectTail(line: string): string | undefined {
 const testTitle = (line: string) => /^\s*(?:it|test)(?:\.\w+)*\(\s*(["'`])(.+?)\1/.exec(line)?.[2];
 
 const SKIP = /\.(?:skip|only|todo|skipIf)\b|\b(?:xit|xtest|xdescribe|fit|fdescribe)\(/;
-const RETRY = /\b(?:retry|retries|repeats)\b/i;
+/** Vitest `retry` / `repeats` options and Jest `retryTimes(...)`, as code: a key, an assignment or a call. */
+const RETRY = /\b(?:retry|retries|retryTimes|repeats)\s*[:=(]/i;
 const TIMEOUT_KEY = /\b(?:test|hook|teardown)?timeout\s*[:=(]\s*([\d_]+)/i;
 const TIMEOUT_ARG = /^\s*\}?\)?\s*,\s*([\d_]+)\s*\)\s*;?\s*$/;
 
@@ -25,6 +26,12 @@ const timeoutOf = (line: string): number | undefined => {
   const raw = TIMEOUT_KEY.exec(line)?.[1] ?? TIMEOUT_ARG.exec(line)?.[1];
   return raw === undefined ? undefined : Number(raw.replace(/_/g, ""));
 };
+
+/** The code on a line, without comments, so prose such as "no id repeats" is not read as a retry. */
+function codeOf(line: string): string {
+  if (/^\s*(?:\/\/|\/\*|\*)/.test(line)) return "";
+  return line.replace(/(^|\s)\/\/.*$/, "$1").replace(/\/\*.*?\*\//g, "");
+}
 
 /** Removes one entry equal to `value` from `pool`. Returns whether it was there. */
 function take(pool: string[], matches: (candidate: string) => boolean): boolean {

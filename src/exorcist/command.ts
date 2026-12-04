@@ -83,7 +83,7 @@ function printRecord(record: ExorcismRecord, patch: string, style: Style): void 
 }
 
 function printFailure(reason: string, failing: CheckResult[], style: Style): void {
-  console.log(fg(style, C.haunt, `â˜  ${reason}`, true));
+  console.log(fg(style, C.haunt, `☠ ${reason}`, true));
   for (const c of failing) console.log(fg(style, C.mute, `  ${c.id}: ${c.evidence}`));
 }
 

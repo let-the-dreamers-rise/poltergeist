@@ -40,6 +40,22 @@ export const ENGINE_ENV = "POLTERGEIST_ENGINE";
 let engineBroken = false;
 const engineWanted = () => !engineBroken && process.env[ENGINE_ENV] !== "process";
 
+/** Vitest itself failed (timed out, crashed, wrote no report), so the run says nothing about the test. */
+export class HarnessError extends Error {}
+
+/** Runs `task` again when Vitest itself fails (a timeout or crash under load). A failing test is a result, never retried. */
+export async function rerunOnHarnessError<T>(task: () => Promise<T>, attempts = 3): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await task();
+    } catch (err) {
+      if (!(err instanceof HarnessError) || attempt >= attempts) throw err;
+    }
+  }
+}
+
+const tail = (text: string) => text.trim().split("\n").slice(-3).join(" | ");
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const runOf = (tests: TestOutcome[], exitCode: number | null): ChaosRun =>
@@ -83,14 +99,17 @@ async function runInProcess(root: string, testFile: string | undefined, testName
   if (testName) args.push("-t", escapeRe(testName));
 
   try {
+    let stderrText = "";
     const exitCode = await limited(() => new Promise<number | null>((resolve, reject) => {
-      const child = execFile(process.execPath, args, { cwd: root, env, timeout: opts.timeoutMs ?? 60_000, maxBuffer: 64 << 20 },
+      const timeout = opts.timeoutMs ?? 60_000;
+      const child = execFile(process.execPath, args, { cwd: root, env, timeout, maxBuffer: 64 << 20 },
         (err, _stdout, stderr) => {
-          if (err && (err as { killed?: boolean }).killed) return reject(new Error(`vitest timed out\n${stderr}`));
+          if (err && (err as { killed?: boolean }).killed) return reject(new HarnessError(`vitest timed out after ${timeout / 1000} s in ${root}\n${stderr}`));
+          stderrText = String(stderr);
           resolve(child.exitCode);
         });
     }));
-    if (!existsSync(out)) throw new Error(`Vitest produced no JSON report (exit ${exitCode}) in ${root}. Run "npx vitest run" there to see why.`);
+    if (!existsSync(out)) throw new HarnessError(`Vitest produced no JSON report (exit ${exitCode}) in ${root}: ${tail(stderrText) || "no output"}. Run "npx vitest run" there to see why.`);
     return runOf(parseJsonReport(out, root), exitCode);
   } finally {
     rmSync(tmp, { recursive: true, force: true });

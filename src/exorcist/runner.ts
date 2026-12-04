@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Target } from "../possess/types.js";
-import { addWorktree, freeBranchName, git, linkNodeModules, projectPrefix, removeWorktree, repoRoot } from "./git.js";
+import { addWorktree, changesOutside, freeBranchName, git, linkNodeModules, projectPrefix, removeWorktree, repoRoot } from "./git.js";
 import { buildPrompt, findKiroCli, runAgent } from "./kiro.js";
 import type { CheckResult, ExorcismRecord, RateCheck, VerifyReport } from "./types.js";
 import { checkE1, loadPossession, NOT_RUN, verifyFix, type VerifyOptions } from "./verify.js";
@@ -93,7 +93,8 @@ export async function exorcise(opts: ExorciseOptions): Promise<Exorcism> {
       const run = await runAgent(kiro, prompt, tree, opts.agentTimeoutMs ?? 15 * 60_000);
       if (run.exitCode !== 0) log(`kiro-cli exited with ${run.exitCode}: ${run.output.trim().split("\n").slice(-3).join(" | ")}`);
 
-      const report: VerifyReport = await verifyFix({ possession, autopsy, workdir, base }, { ...opts.verify, baseline });
+      const outsideProject = await changesOutside(tree, prefix);
+      const report: VerifyReport = await verifyFix({ possession, autopsy, workdir, base }, { ...opts.verify, baseline, outsideProject });
       for (const c of report.checks) log(`${c.id} ${c.pass ? "pass" : "FAIL"}: ${c.evidence}`);
       if (report.passed) {
         const record = await seal(tree, base, dir, possession.target.fullName, recordOf(report, { slug, branch, revisions: attempt, durationMs: Date.now() - started }));

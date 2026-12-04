@@ -1,0 +1,6 @@
+Updated: 2026-12-04 23:05 IST
+Current task: p1b-live-exorcisms-rest
+Kiro credits used (all calls so far): 0
+
+Tasks this run:
+  p1b-live-exorcisms-rest: running
