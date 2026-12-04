@@ -9,3 +9,6 @@
 | task3 | run ended with error, retry 1 | v3 | 24s | 0 | {"type":"runError","data":{"sessionId":"sess_3990471f-25e3-45ec-90a3-d84a48e440b5","stage":"prompt","message":"Kiro could not load the available models. Please try again. (code -32000): {\"errorType\":\"ModelRegistryUnavailableError\",\"retryErrorType\":\"SERVER_ERROR\"}","errorType":"ModelRegistryUnavailableError","retryErrorType":"SERVER_ERROR"}} |
 | task3 | main call | v3 | 599s | 1.98 | exit 0 |
 | task3 | GATE GREEN | | | | npm test + tsc pass |
+| task4 | main call | v3 | 3830s | 22.18 | exit 0 |
+| task4 | fix 1 | v3 | 775s | 1.63 | exit 0 |
+| task4 | GATE GREEN | | | | npm test + tsc pass |

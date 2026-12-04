@@ -1,10 +1,13 @@
 #!/usr/bin/env -S npx tsx
+import { possessCommand, POSSESS_USAGE, replayPossessionCommand, REPLAY_USAGE } from "./possess/command.js";
 import { scanCommand, SCAN_USAGE } from "./scan/command.js";
 
 type Command = (argv: string[]) => Promise<number>;
 
 const commands: Record<string, { run: Command; usage: string }> = {
   scan: { run: scanCommand, usage: SCAN_USAGE },
+  possess: { run: possessCommand, usage: POSSESS_USAGE },
+  replay: { run: replayPossessionCommand, usage: REPLAY_USAGE },
 };
 
 async function main(argv: string[]): Promise<number> {

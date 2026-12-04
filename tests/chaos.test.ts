@@ -1,4 +1,4 @@
-﻿import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   installChaos, installFromEnv, mulberry32, offsetToLocalTime, runUnderChaos, CHAOS_ENV,
   type ChaosVector,
@@ -60,7 +60,8 @@ describe("in-process controls", () => {
   });
 
   it("lands on the requested local time", () => {
-    const d = new Date(Date.now() + offsetToLocalTime(23, 30));
+    const now = Date.now();
+    const d = new Date(now + offsetToLocalTime(23, 30, now));
     expect([d.getHours(), d.getMinutes()]).toEqual([23, 30]);
   });
 

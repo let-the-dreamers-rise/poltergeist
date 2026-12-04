@@ -37,7 +37,7 @@ describe("scan units", () => {
   it("renders plain text with a NO_COLOR fallback", () => {
     const text = renderScan(fake, { color: false });
     expect(text).not.toContain("\x1b[");
-    expect(text).toContain("¦¦¦¦");
+    expect(text).toContain("â˜ â˜ â˜ â˜ ");
     expect(text).toContain("HAUNTED");
     expect(text).toContain("1 haunted, 1 possessed, 1 stable of 3 tests over 4 runs");
     expect(colorEnabled({ NO_COLOR: "1" }, true)).toBe(false);

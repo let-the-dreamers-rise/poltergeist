@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { limited } from "./limiter.js";
 import { BASE_CONFIG_ENV, CHAOS_ENV, type ChaosVector } from "./types.js";
 
 export interface TestOutcome {
@@ -24,6 +25,8 @@ export interface RunOptions {
   /** Project root to run in (default: process.cwd()). */
   root?: string;
   timeoutMs?: number;
+  /** Vitest worker pool. Threads start much faster than forks, which matters when a search needs many runs. */
+  pool?: "threads" | "forks";
 }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -75,17 +78,18 @@ export async function runUnderChaos(
     const base = findBaseConfig(root);
     if (base) env[BASE_CONFIG_ENV] = base;
   }
+  if (opts.pool) args.push(`--pool=${opts.pool}`);
   if (testFile) args.push(testFile);
   if (testName) args.push("-t", escapeRe(testName));
 
   try {
-    const exitCode = await new Promise<number | null>((resolve, reject) => {
+    const exitCode = await limited(() => new Promise<number | null>((resolve, reject) => {
       const child = execFile(process.execPath, args, { cwd: root, env, timeout: opts.timeoutMs ?? 60_000, maxBuffer: 64 << 20 },
         (err, _stdout, stderr) => {
           if (err && (err as any).killed) return reject(new Error(`vitest timed out\n${stderr}`));
           resolve(child.exitCode);
         });
-    });
+    }));
     if (!existsSync(out)) throw new Error(`vitest produced no JSON report (exit ${exitCode})`);
     const json = JSON.parse(readFileSync(out, "utf8"));
     const tests: TestOutcome[] = [];
