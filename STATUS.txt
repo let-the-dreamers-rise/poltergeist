@@ -1,6 +1,7 @@
-Updated: 2026-12-04 23:05 IST
-Current task: p1b-live-exorcisms-rest
+Updated: 2026-12-04 23:06 IST
+Current task: p2b-hero-refine
 Kiro credits used (all calls so far): 0
 
 Tasks this run:
   p1b-live-exorcisms-rest: running
+  p2b-hero-refine: running

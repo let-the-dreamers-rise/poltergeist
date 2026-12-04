@@ -117,3 +117,11 @@ Conflicts in `src/chaos/index.ts`, `src/chaos/runner.ts`, `src/possess/probe.ts`
 - `STATUS.txt` takes the lane's run status. The lane's `.tb-test.txt` and `.tb-tsc.txt` scratch logs were dropped from the merge.
 - Replaced the user-profile worktree path in `docs/runs/exorcise-shared-state-leak.txt` and `README.md` with `<tmp>/…`, so `tests/hygiene.test.ts` passes.
 - Regenerated `report/index.html` and `site/index.html` with `poltergeist report --demo` and `--site`.
+## Merge of lane/design into main
+
+One textual conflict, in `STATUS.txt`; resolved by hand (no subagents: a single small conflict). Everything else auto-merged because the two sides touched different files: main changed `src/report/chapters.ts`, `data.ts`, `diffview.ts` and `html.ts`; lane/design changed `src/report/assets/*.css`, `ghost.js`, `hero.ts`, `scripts/screens.ts`, `scripts/hero-contrast.js` and `tests/report.test.ts`.
+
+- `STATUS.txt` takes the lane's newer timestamp and task (`p2b-hero-refine`) and lists both lanes' tasks. Rewritten as UTF-8 without the BOM the lane side carried.
+- Kept the lane's screenshots in `docs/screens/` and `docs/screens/before/p2b-*`.
+- Dropped the lane's scratch files from the merge: `tmp-*.png`, `tmp-gate.*`, `tmp-old-site.html`, `tmp-tsc.txt`, `.tb-test.txt`, `.tb-tsc.txt` and `scripts/tmp-{build,fps,shot}.ts`.
+- Regenerated `report/index.html` and `site/index.html` with `poltergeist report --demo` and `--site`.

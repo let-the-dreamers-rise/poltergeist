@@ -223,6 +223,5 @@
   .cards > .seed:only-child .seed-foot { align-self: end; }
 }
 @media (max-width: 999px) {
-  .replay { top: 76px; bottom: auto; }
   .chapter { min-height: 0; }
 }
