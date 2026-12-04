@@ -36,3 +36,4 @@
 | lv-video | call failed (exit 98), attempt 1 | v3 | 2489s | 0 |  |
 | lv-video | main call | v3 | 2489s | 0 | exit 98 |
 | lv-video | KIRO CALL FAILED, moving on | | | | exit 98 |
+| merge:lane/video|C:\pg\laneV\.lane-done | merged | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |
