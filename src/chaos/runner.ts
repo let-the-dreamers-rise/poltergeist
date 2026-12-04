@@ -1,4 +1,4 @@
-﻿import { execFile } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -13,6 +13,8 @@ export interface TestOutcome {
   name: string;
   status: "passed" | "failed" | "skipped";
   message?: string;
+  /** Time Vitest measured for the test itself, without start-up. */
+  durationMs?: number;
 }
 
 export interface ChaosRun {
@@ -101,6 +103,7 @@ export async function runUnderChaos(
           name: a.fullName ?? [...(a.ancestorTitles ?? []), a.title].join(" "),
           status: a.status === "passed" ? "passed" : a.status === "failed" ? "failed" : "skipped",
           message: a.failureMessages?.[0],
+          durationMs: a.duration ?? undefined,
         });
       }
     }

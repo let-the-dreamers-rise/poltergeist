@@ -17,7 +17,7 @@ export function diffVectors(prev: ChaosVector, next: ChaosVector): string[] {
 
 const compact = (v: ChaosVector) => Object.entries(v).map(([k, val]) => `${k}=${fmt(val)}`).join(" ");
 
-export function renderHeader(verb: "possess" | "replay", fullName: string, root: string, style: Style): string {
+export function renderHeader(verb: "possess" | "replay" | "verify" | "exorcise", fullName: string, root: string, style: Style): string {
   const title = ` POLTERGEIST · ${verb} ${fullName} · ${root} `;
   return [
     fg(style, C.candle, `┌${"─".repeat(title.length)}┐`),

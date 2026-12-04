@@ -12,3 +12,5 @@
 | task4 | main call | v3 | 3830s | 22.18 | exit 0 |
 | task4 | fix 1 | v3 | 775s | 1.63 | exit 0 |
 | task4 | GATE GREEN | | | | npm test + tsc pass |
+| task5 | main call | v3 | 3217s | 21.67 | exit 0 |
+| task5 | GATE GREEN | | | | npm test + tsc pass |

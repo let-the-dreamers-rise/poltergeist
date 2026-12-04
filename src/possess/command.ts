@@ -11,7 +11,7 @@ import type { Possession, Target } from "./types.js";
 
 export const POSSESS_USAGE = `Usage: poltergeist possess (--file <test file> -t <test name> | --from-scan) [--root haunted-demo] [--seed 1] [--max-probes 60]`;
 export const REPLAY_USAGE = `Usage: poltergeist replay <possession.json> [--runs 30]`;
-const DEFAULT_SCAN = path.join(".poltergeist", "scan.json");
+export const DEFAULT_SCAN = path.join(".poltergeist", "scan.json");
 
 const int = (flag: string, raw: string, min: number) => {
   const n = Number(raw);
