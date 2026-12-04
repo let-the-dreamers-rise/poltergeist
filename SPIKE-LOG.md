@@ -31,3 +31,4 @@
 | handoff4 | parallel lanes: lane A (C:\pg\laneA) runs p1b; lane B (C:\pg\laneB) runs p2b; lane V video kit; docs lane runs README/KIRO.md; all --model claude-opus-5.5 2026-12-04T23:12:36 | | | | |
 | handoff5 | merge queue: A, B, V, rerecord, docs, then K/C/P/R only if green by 01:15; final gate; numbers; judge if by 01:30 2026-12-04T23:25:04 | | | | |
 | merge:lane/exorcisms|C:\pg\laneA\.lane-done | merged | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |
+| merge:lane/design|C:\pg\laneB\.lane-done | merged | | | | docs-only change: tsc exit 0 (test suite skipped, no code changed) |
