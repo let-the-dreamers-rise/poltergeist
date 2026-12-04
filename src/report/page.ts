@@ -6,23 +6,26 @@ import { DEFS } from "./blocks.js";
 import { esc } from "./html.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const asset = (name: string) => readFileSync(path.join(HERE, "assets", name), "utf8");
+export const asset = (name: string) => readFileSync(path.join(HERE, "assets", name), "utf8");
 
 let cache: { css: string; js: string } | undefined;
 
-/** CSS with the fonts inlined as base64, and the page scripts. Read once per process. */
-function assets(): { css: string; js: string } {
-  if (cache) return cache;
-  const faces = FONTS.map((f) => {
+/** The @font-face rules, with the fonts inlined as base64. */
+export function fontFaces(): string {
+  return FONTS.map((f) => {
     const data = readFileSync(path.join(HERE, "fonts", f.file)).toString("base64");
     return `@font-face{font-family:"${f.family}";font-style:${f.style};font-weight:${f.weight};font-display:block;src:url(data:font/woff2;base64,${data}) format("woff2")}`;
   }).join("\n");
-  cache = { css: `${faces}\n${asset("base.css")}\n${asset("sections.css")}`, js: `${asset("page.js")}\n${asset("ghost.js")}` };
+}
+
+/** CSS with the fonts inlined, and the page scripts. Read once per process. */
+function assets(): { css: string; js: string } {
+  cache ??= { css: `${fontFaces()}\n${asset("base.css")}\n${asset("sections.css")}`, js: `${asset("page.js")}\n${asset("ghost.js")}` };
   return cache;
 }
 
 /** A browser may not fetch anything: everything the page needs is in the file. */
-const CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:";
+export const CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:";
 
 export interface Shell {
   title: string;

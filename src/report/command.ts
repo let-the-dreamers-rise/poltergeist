@@ -7,6 +7,7 @@ import { POSSESSIONS_DIR } from "../possess/possess.js";
 import { C, colorEnabled, fg, type Style } from "../scan/render.js";
 import { buildReport, buildSite } from "./build.js";
 import { demoOptions, loadReportData, type LoadOptions } from "./data.js";
+import { buildSeance } from "./seance.js";
 import { computeStats } from "./stats.js";
 import type { ReportData } from "./types.js";
 
@@ -67,5 +68,11 @@ export async function reportCommand(argv: string[]): Promise<number> {
   const out = args.out ?? (args.site ? path.join("site", "index.html") : path.join("report", "index.html"));
   writePage(html, out);
   console.log(renderSummary(data, out, Buffer.byteLength(html), style));
+  if (args.site) {
+    const seance = buildSeance(data);
+    const seanceOut = path.join(path.dirname(out), "seance.html");
+    writePage(seance, seanceOut);
+    console.log(fg(style, C.calm, `✓ wrote ${seanceOut} (${(Buffer.byteLength(seance) / 1024).toFixed(0)} KB, the 3D séance, linked from the hero)`, true));
+  }
   return 0;
 }

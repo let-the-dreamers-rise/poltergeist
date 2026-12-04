@@ -94,6 +94,8 @@ h1, h2, h3, p { margin: 0; }
 .dim { background: linear-gradient(90deg, var(--text) -20%, rgba(236, 235, 230, .18) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { max-width: 52ch; color: var(--text-2); font-size: clamp(16px, 1.25vw, 19px); }
 .lede strong { color: var(--text); font-weight: 500; }
+.pill-link { display: inline-flex; align-items: center; margin-top: 24px; padding: 8px 16px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(13, 16, 24, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 500 13px var(--mono); color: var(--text); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease); }
+.pill-link:hover { transform: translateY(-1px); box-shadow: 0 0 24px rgba(255, 181, 71, .18); border-color: var(--hair-2); }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--hair); }
 .stat { padding: 18px 0 20px; border-bottom: 1px solid var(--hair); }
 .stat:nth-child(odd) { padding-right: 12px; }
@@ -372,6 +374,7 @@ h1, h2, h3, p { margin: 0; }
       <p class="eyebrow rv"><span>The exorcist for flaky tests</span></p>
       <h1 class="display rv" id="hero-title" style="--L:10;--i:1"><span class="l">Catch</span><span class="l">the flake.</span><span class="l">Then prove</span><span class="l">it's <span class="dim">gone.</span></span></h1>
       <p class="lede rv" style="--i:2">A 1-in-30 ghost becomes a <strong>30/30</strong> bug you can replay. A Kiro agent fixes it, and six deterministic seals decide whether the fix ships.</p>
+      <a class="pill-link rv" style="--i:3" href="seance.html">Enter the séance (3D)<span aria-hidden="true"> ↗</span></a>
     </div>
     <div class="stats" role="list"><div class="stat rv" role="listitem" style="--i:3"><b>5/30<i> → </i><span class="bad">30/30</span></b><span>runs that fail: in the scan, then under the possession seed</span></div><div class="stat rv" role="listitem" style="--i:4"><b><span class="good">0/500</span></b><span>chaos seeds that fail after the exorcism</span></div><div class="stat rv" role="listitem" style="--i:5"><b>6/6</b><span>haunted tests possessed</span></div><div class="stat rv" role="listitem" style="--i:6"><b>0</b><span>tests weakened, across 3 exorcisms</span></div></div>
   </div></div>

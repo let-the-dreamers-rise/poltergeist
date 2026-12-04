@@ -16,7 +16,7 @@ export const CHAPTERS: NavLink[] = [
   { id: "proof", label: "Proof" },
 ];
 
-const MARK = "·●·\n▒▒▒\n░·░";
+export const MARK = "·●·\n▒▒▒\n░·░";
 
 export function nav(cta: { label: string; href: string }): string {
   const pills = CHAPTERS.map((c) => `<a href="#${c.id}">${c.label}</a>`).join("");

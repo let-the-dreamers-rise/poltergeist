@@ -107,3 +107,37 @@ The tracked and untracked files (no `node_modules`, no `.poltergeist`) were copi
 A self-test flake found during the final run: `tests/possess.test.ts` expected the time-of-day possession to keep `clockOffsetMs`. The final run started at 23:00 local time, when the real clock alone breaks `nextSlot`, so the shrinker correctly dropped the clock shift. The test now expects no perturbation during the 23rd hour.
 
 Open item seen in the last `npx poltergeist demo` (41.4 s, run at 23:xx): when the real clock already breaks a test, the shrinker drops `clockOffsetMs`, so the possession seed (`seed=0 randomSeed=0`) reproduces 30/30 only during that hour. A seed that should hold at any time of day would need the clock pinned instead of dropped. Not fixed in this step.
+
+## The 3D séance room (`site/seance.html`)
+
+`npx poltergeist report --site` (and `npm run pages`) now writes `site/seance.html` next to `site/index.html`. The page is one self-contained file of about 140 KB: inline fonts, CSS and script, the same no-network CSP as the other pages, and the headline numbers (5/30, 30/30, 0/500) read from `report/demo-data` when the page is built.
+
+- **Figure.** A hooded figure defined as a 3D signed-distance field in `src/report/assets/seance.js`. It has a pointed hood that drapes onto the shoulders, a recessed pale face with two eye sockets cut out, sleeves, a robe with folds, and seven curling wisps that taper to points. 6,000 to 9,000 surface points are sampled from it, scaled to the screen area, with extra samples taken in the head. Lighting comes from a candle below and a cool fill from the upper right, and is computed once. Points facing away from the camera fade, so the eye sockets stay dark.
+- **Rendering.** WebGL2 draws instanced quads with a glyph atlas (✓ ✗ · 0 1 ░ ▒, one sharp row and one blurred row). The vertex shader does the perspective projection and the depth of field: glyphs away from the focal plane grow and fade toward the blurred row. Each frame the glyphs are sorted far to near with a counting sort. A full-screen pass draws the candle bloom under the figure in the colour of the current state. If WebGL2 is missing, Canvas2D uses the same `project()` function with a pre-coloured atlas.
+- **States.** Haunted: 1 in 30 glyphs flicker to a red ✗. Possessed: a pulse sweeps from the hood to the wisps, every glyph locks to a red ✗, and 30/30 snaps in. Exorcised: a wash rises from the hem, glyphs turn to green ✓, and 30% of them drift upward as fading particles. On load the page plays all three states in order. Buttons and the keys 1, 2 and 3 switch state, and drag orbits the camera, with inertia and a slow idle sway. `prefers-reduced-motion` shows the exorcised state as a still.
+- **Text never covers the figure.** The layout leaves an empty `.stage` grid cell. `fit()` projects the figure at 16 yaw angles and the full pitch range, then scales it to fit inside that cell, so the figure cannot reach the copy, the readout or the controls in any orientation. The gate checks the actual frame against this.
+- **Landing page.** The hero now has an "Enter the séance (3D)" glass pill (`Hero.link`, used only by `buildSite`). Nothing else on `site/index.html` changed: regenerating it gives a 3-line diff.
+
+### Gate (`npm run seance`, Playwright)
+
+`scripts/seance.ts` loads the page at 1440×900 and 390×844. It checks for console errors, page errors and network requests, measures FPS over 3 s, and confirms each state lights more than 2,000 pixels (`__seance.litPixels()` reads the canvas back with the glow switched off). It also checks that no `[data-text]` box intersects `__seance.figureRect()`. Separate runs cover reduced motion (the page must settle on the exorcised state) and a forced Canvas2D fallback. Screenshots go to `docs/screens/seance-{haunted,possessed,exorcised}.png`, `seance-390-*.png`, `seance-reduced.png` and `seance-canvas2d.png`. Unit tests are in `tests/seance.test.ts`.
+
+| viewport | GPU | FPS (3 s) | lit pixels haunted / possessed / exorcised | text overlaps | errors |
+|---|---|---|---|---|---|
+| 1440×900 | Intel UHD (D3D11) | 54.7 | 45,120 / 44,571 / 38,406 | 0 | 0 |
+| 390×844 | Intel UHD (D3D11) | 60.7 | 15,270 / 14,936 / 13,279 | 0 | 0 |
+| 1440×900 | SwiftShader (default headless) | 6 to 7 | | | |
+
+Headless Chromium uses SwiftShader (rendering on the CPU) unless it is started with `--use-angle=d3d11 --enable-gpu`, so the gate passes those flags. On a machine with no GPU they fall back to SwiftShader. The simulation and sort take 3.5 ms per frame on the CPU.
+
+### Critique of the first screenshots and fixes
+
+1. The head read as a round helmet with a skull. Fixes: the hood is now pointed and drapes onto the shoulders, the opening is wider, the face is set back and always drawn in pale bone, and the eye sockets are larger.
+2. The glyphs were too small and too dense, so the shade blocks merged into squares. Fixes: fewer points (9,000 on desktop instead of 11,500), larger glyphs, fewer ░ ▒ in the pool, and a wider depth-of-field range.
+3. The head was saturated, because 30% of all samples were taken there. Head sampling is now 22%, and head glyphs are drawn at 0.8 size.
+4. In the possessed and exorcised states the face disappeared into a single colour. The face now stays pale (a hot pink in possessed, warm white in exorcised).
+5. "Banish it." wrapped onto two lines, and the eyebrow wrapped mid-phrase. Fixes: headline lines no longer wrap, the desktop size is capped at 3.9vw, and the eyebrow is shorter.
+
+### Delegated to a subagent
+
+One subagent ran in parallel with the renderer work. It added the hero pill link (`src/report/hero.ts`, `build.ts`, `base.css`, and the assertions in `tests/report.test.ts`) and wrote the Playwright gate `scripts/seance.ts` against an agreed `window.__seance` contract. I then changed the gate to measure FPS over 3 s on the GPU.

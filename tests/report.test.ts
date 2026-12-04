@@ -76,6 +76,11 @@ describe("landing page", () => {
     expect(site).toContain("npx poltergeist demo");
     expect((site.match(/class="panel seed/g) ?? []).length).toBe(1);
   });
+  it("links the hero to the 3D séance, and only on the landing page", () => {
+    expect(site).toContain(`href="seance.html"`);
+    expect(site).toContain("Enter the séance (3D)");
+    expect(html).not.toContain("seance.html");
+  });
 });
 
 describe("report units", () => {

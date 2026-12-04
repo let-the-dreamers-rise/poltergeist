@@ -17,6 +17,8 @@ export interface Hero {
   stats: HeroStat[];
   /** Counter shown over the canvas in the haunted, possessed and exorcised phases. */
   counts: [string, string, string];
+  /** Optional glass pill shown under the lede. */
+  link?: { label: string; href: string };
 }
 
 /** Breaks a test name into at most four display lines of similar length. */
@@ -67,7 +69,8 @@ export function renderHero(h: Hero): string {
     <div class="hero-copy">
       <p class="eyebrow rv"><span>${esc(h.eyebrow)}</span>${h.badge ? `<span class="badge">${esc(h.badge)}</span>` : ""}</p>
       <h1 class="display rv" id="hero-title" style="--L:${longest};--i:1">${lines}</h1>
-      <p class="lede rv" style="--i:2">${h.ledeHtml}</p>
+      <p class="lede rv" style="--i:2">${h.ledeHtml}</p>${h.link ? `
+      <a class="pill-link rv" style="--i:3" href="${esc(h.link.href)}">${esc(h.link.label)}<span aria-hidden="true"> ↗</span></a>` : ""}
     </div>
     <div class="stats" role="list">${stats}</div>
   </div></div>

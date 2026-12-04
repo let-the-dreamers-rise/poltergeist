@@ -39,6 +39,7 @@
     "poltergeist": "tsx src/cli.ts",
     "pages": "tsx src/cli.ts report --demo && tsx src/cli.ts report --site",
     "screens": "tsx scripts/screens.ts",
+    "seance": "tsx scripts/seance.ts",
     "acceptance": "tsx scripts/acceptance.ts"
   },
   "dependencies": {
