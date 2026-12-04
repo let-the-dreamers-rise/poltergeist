@@ -28,3 +28,5 @@
 | handoff2 | queue reordered after p2 (p3 dropped) 2026-12-04T20:28:15 | | | | |
 | p5-hardening | main call | v3 | 9644s | 89.16 | exit 0 |
 | p5-hardening | GATE GREEN | | | | tests: Duration  153.71s (tests 97%, import 2%); tsc exit 0 |
+| handoff4 | parallel lanes: lane A (C:\pg\laneA) runs p1b; lane B (C:\pg\laneB) runs p2b; lane V video kit; docs lane runs README/KIRO.md; all --model claude-opus-5.5 2026-12-04T23:12:36 | | | | |
+| handoff5 | merge queue: A, B, V, rerecord, docs, then K/C/P/R only if green by 01:15; final gate; numbers; judge if by 01:30 2026-12-04T23:25:04 | | | | |
