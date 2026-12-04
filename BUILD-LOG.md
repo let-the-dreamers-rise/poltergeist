@@ -1,4 +1,4 @@
-﻿# BUILD LOG
+# BUILD LOG
 
 ## Task 6: the haunted HTML report and landing page
 
