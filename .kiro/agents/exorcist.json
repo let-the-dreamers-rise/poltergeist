@@ -2,11 +2,44 @@
   "name": "exorcist",
   "description": "Fixes one possessed (flaky) test, given its possession seed and autopsy, obeying the exorcism canon.",
   "prompt": "file://./exorcist.md",
-  "tools": ["fs_read", "fs_write", "execute_bash"],
-  "allowedTools": ["fs_read", "fs_write", "execute_bash"],
+  "tools": [
+    "read",
+    "shell",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash"
+  ],
   "resources": [
     "file://.kiro/steering/exorcism-canon.md",
     "file://.kiro/steering/product.md",
     "file://.kiro/steering/tech.md"
-  ]
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:429f279d4097812467560701e37514e5678512388fbfa79ce9727afa64f04098",
+    "source": "sha256:c6acea4338cb6e577ca15603166775da18f5c80e5b47b54bbc6e5ce2d2aa6c16"
+  }
 }
