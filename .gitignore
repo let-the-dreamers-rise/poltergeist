@@ -4,3 +4,4 @@ dist/
 *.log
 
 haunted-demo/.vitest/
+casebook/**/node_modules/

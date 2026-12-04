@@ -1,0 +1,13 @@
+{
+  "name": "isomer-schedule-flake",
+  "private": true,
+  "type": "module",
+  "description": "Minimal reproduction of opengovsg/isomer's midnight flake in apps/studio/src/schemas/__tests__/schedule.test.ts (fixed upstream in PR #3634).",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "zod": "^4.1.0"
+  }
+}

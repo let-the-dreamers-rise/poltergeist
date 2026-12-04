@@ -107,3 +107,13 @@ The tracked and untracked files (no `node_modules`, no `.poltergeist`) were copi
 A self-test flake found during the final run: `tests/possess.test.ts` expected the time-of-day possession to keep `clockOffsetMs`. The final run started at 23:00 local time, when the real clock alone breaks `nextSlot`, so the shrinker correctly dropped the clock shift. The test now expects no perturbation during the 23rd hour.
 
 Open item seen in the last `npx poltergeist demo` (41.4 s, run at 23:xx): when the real clock already breaks a test, the shrinker drops `clockOffsetMs`, so the possession seed (`seed=0 randomSeed=0`) reproduces 30/30 only during that hour. A seed that should hold at any time of day would need the clock pinned instead of dropped. Not fixed in this step.
+
+## Lane R: real-world proof (time-boxed to 00:45 IST)
+
+Picked [opengovsg/isomer PR #3634](https://github.com/opengovsg/isomer/pull/3634), a Vitest test that fails 3 minutes a day (23:58 to 00:01). Vendored the original schema and the pre-fix test into `casebook/real-world/isomer/` with the licence. Write-up: `casebook/real-world/README.md`.
+
+Result at the time box: not possessed, not exorcised. `possess --max-probes 150` stopped after 12 probes because `findVector` passes `numRuns: SPECULATION` to fast-check, so the probe budget is never used. That cap is a real limit for rare ghosts; it is recorded, not fixed (no time left to fix it with a test). A hand-built 23:58 run did not finish before the time box.
+
+Environment: root `node_modules` was found empty mid-lane and was restored by copying laneQ's (identical lockfile); npm installs stalled, so date-fns and zod were fetched as tarballs and bundled with esbuild into `vendor/`.
+
+Subagents: none used. The steps were sequential (find, vendor, install, scan, possess, exorcise), and machine load, not agent throughput, was the bottleneck.
