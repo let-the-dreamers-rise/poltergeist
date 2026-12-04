@@ -3,7 +3,7 @@ import { renderAutopsy, renderDetect, renderExorcise, renderPossess, renderProof
 import { renderFooter, renderKiro, renderTry, type FooterLink } from "./closing.js";
 import { displayLines, headlineStats, renderHero, type Hero } from "./hero.js";
 import { renderShell } from "./page.js";
-import { recordedSession } from "./session.js";
+import { CLI, recordedSession } from "./session.js";
 import { computeStats, fraction, type ReportStats } from "./stats.js";
 import type { ReportData } from "./types.js";
 
@@ -38,8 +38,8 @@ export function buildReport(data: ReportData): string {
   const tryIt = first ? renderTry({
     title: `Replay this <em class="serif">séance</em>.`,
     lead: "Every number above was recorded by these commands. Run the exorcism again without spending credits: the stored fix is replayed.",
-    command: `npx poltergeist exorcise ${first.slug} --dry-run`,
-    recorded: recordedSession(data, first, `npx poltergeist scan --root ${data.scan.root} --runs ${data.scan.runs}`),
+    command: `${CLI} exorcise ${first.slug} --dry-run`,
+    recorded: recordedSession(data, first, `${CLI} scan --root ${data.scan.root} --runs ${data.scan.runs}`),
   }) : "";
   return renderShell({
     title: `POLTERGEIST · séance record · ${data.scan.root}`,
@@ -73,8 +73,8 @@ export function buildSite(data: ReportData): string {
   const tryIt = featured ? renderTry({
     title: `Try it in <em class="serif">thirty</em> seconds.`,
     lead: "Runs on the bundled haunted-demo: scan, possess, and a replayed exorcism. No credits, nothing leaves your machine.",
-    command: "npx poltergeist demo",
-    recorded: recordedSession(data, featured, "npx poltergeist demo --runs 30"),
+    command: `${CLI} demo`,
+    recorded: recordedSession(data, featured, `${CLI} demo --runs 30`),
   }) : "";
   return renderShell({
     title: "POLTERGEIST · the exorcist for flaky tests",

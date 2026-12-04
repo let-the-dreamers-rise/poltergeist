@@ -41,6 +41,11 @@ describe("report built from the bundled fixtures", () => {
     expect(html).toContain("Awaiting exorcism.");
   });
 
+  it("shows every command in the form that works from an empty folder", () => {
+    expect(html).toContain('data-copy="npx -y github:let-the-dreamers-rise/poltergeist exorcise ');
+    expect(html).not.toContain("npx poltergeist");
+  });
+
   it("renders the autopsy timeline with a highlighted code line and a syntax-highlighted diff", () => {
     expect(html).toContain('class="ln hit"');
     expect(html).toContain("tk-k");
@@ -73,7 +78,9 @@ describe("landing page", () => {
   const site = buildSite(data);
   it("has the report's chapters plus Try it and Built with Kiro", () => {
     for (const id of ["detect", "possess", "autopsy", "exorcise", "proof", "try", "kiro"]) expect(site).toContain(`id="${id}"`);
-    expect(site).toContain("npx poltergeist demo");
+    expect(site).toContain("npx -y github:let-the-dreamers-rise/poltergeist demo");
+    expect(site).toContain('data-copy="npx -y github:let-the-dreamers-rise/poltergeist demo"');
+    expect(site).not.toContain("npx poltergeist");
     expect((site.match(/class="panel seed/g) ?? []).length).toBe(1);
   });
 
