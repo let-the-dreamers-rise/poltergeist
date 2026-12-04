@@ -28,3 +28,5 @@
 | handoff2 | queue reordered after p2 (p3 dropped) 2026-12-04T20:28:15 | | | | |
 | p5-hardening | main call | v3 | 9644s | 89.16 | exit 0 |
 | p5-hardening | GATE GREEN | | | | tests: Duration  153.71s (tests 97%, import 2%); tsc exit 0 |
+| fx-npx | main call | v3 | 1146s | 12.07 | exit 0 |
+| fx-npx | GATE GREEN | | | | tests: Duration  131.84s (tests 99%, import 1%); tsc exit 0 |

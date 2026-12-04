@@ -157,7 +157,7 @@ Install and remove it:
 ```
 kiro-cli powers install ./power
 kiro-cli powers uninstall poltergeist
-npx poltergeist init      # copies the exorcist agent and the fence into ./.kiro
+npx -y github:let-the-dreamers-rise/poltergeist init      # copies the exorcist agent and the fence into ./.kiro
 ```
 
 Kiro installed the Power from the path during task 9, and it was uninstalled after the check. The same check showed that Kiro does not register agents from an installed Power, so `poltergeist init` copies the agent and keeps any existing files.

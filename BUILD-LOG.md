@@ -107,3 +107,7 @@ The tracked and untracked files (no `node_modules`, no `.poltergeist`) were copi
 A self-test flake found during the final run: `tests/possess.test.ts` expected the time-of-day possession to keep `clockOffsetMs`. The final run started at 23:00 local time, when the real clock alone breaks `nextSlot`, so the shrinker correctly dropped the clock shift. The test now expects no perturbation during the 23rd hour.
 
 Open item seen in the last `npx poltergeist demo` (41.4 s, run at 23:xx): when the real clock already breaks a test, the shrinker drops `clockOffsetMs`, so the possession seed (`seed=0 randomSeed=0`) reproduces 30/30 only during that hour. A seed that should hold at any time of day would need the clock pinned instead of dropped. Not fixed in this step.
+
+### Try-it command fix
+
+The npm name `poltergeist` belongs to another package, so every try-it command on the pages and in the user docs is now `npx -y github:let-the-dreamers-rise/poltergeist <cmd>`. The pages take it from one constant, `CLI` in `src/report/session.ts`. Measurement rows above and in `DONE.md` still say `npx poltergeist demo` because that is what ran in this checkout. Nothing was delegated to subagents: the change was a handful of string edits in files that depend on each other.

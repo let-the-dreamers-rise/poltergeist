@@ -6,6 +6,7 @@ import { chapterHead, rateText, sealSvg, strip } from "./blocks.js";
 import { splitDiff, type DiffFile, type DiffRow, type Side } from "./diffview.js";
 import { esc } from "./html.js";
 import { highlightLine } from "./highlight.js";
+import { CLI } from "./session.js";
 import { seedId, sigilSvg } from "./sigil.js";
 import { chaosRate, fraction, isExorcised, pct, scanTestFor, type ReportStats } from "./stats.js";
 import type { PossessionEntry, ReportData } from "./types.js";
@@ -143,7 +144,7 @@ function exorcismCase(e: PossessionEntry, index: number): string {
   const name = esc(e.possession.target.fullName);
   if (!e.exorcism) {
     return `<article class="case rv"><div class="case-h"><h3>${name}</h3></div>
-  <div class="panel pending"><p class="sub">Awaiting exorcism.</p><code>npx poltergeist exorcise ${esc(e.slug)}</code></div></article>`;
+  <div class="panel pending"><p class="sub">Awaiting exorcism.</p><code>${CLI} exorcise ${esc(e.slug)}</code></div></article>`;
   }
   const { record, patch } = e.exorcism;
   const seals = record.checks.map((c, i) => sealSvg(c.id, c.pass, RULES[c.id], i)).join("");

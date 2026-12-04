@@ -8,4 +8,4 @@ An exorcist for flaky tests. It does not quarantine a flake. It reproduces it, t
 
 Ask to "fix the flaky test in `tests/foo.test.ts`" and use the `exorcise` skill. The agent proposes; the verifier decides.
 
-The power brings the `exorcist` agent (`dev.kiro/agents`), the product, tech and canon steering (`dev.kiro/steering`), and two hooks (`dev.kiro/hooks`): the weakening fence, which denies test-weakening writes during an exorcist run, and report regeneration. The CLI is `npx poltergeist`.
+The power brings the `exorcist` agent (`dev.kiro/agents`), the product, tech and canon steering (`dev.kiro/steering`), and two hooks (`dev.kiro/hooks`): the weakening fence, which denies test-weakening writes during an exorcist run, and report regeneration. The CLI is `npx -y github:let-the-dreamers-rise/poltergeist` (the npm name `poltergeist` belongs to another package).

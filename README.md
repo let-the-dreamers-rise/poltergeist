@@ -1,5 +1,7 @@
 # POLTERGEIST
 
+Live: https://poltergeist-psi.vercel.app
+
 **It turns a 1-in-30 ghost into a 30-in-30 bug, then proves it is gone.**
 
 ![The POLTERGEIST landing page: a ghost drawn from test-result glyphs, with real numbers from the haunted-demo run](docs/screens/site-1440-hero-alone.png)
@@ -12,15 +14,19 @@ Every team has tests that fail at random and "pass on retry". Most tools detect 
 
 ## Try it in 30 seconds
 
-No Kiro account and no credits. Node 22 or newer.
+No Kiro account and no credits. Node 22 or newer. From an empty folder:
+
+```
+npx -y github:let-the-dreamers-rise/poltergeist demo
+```
+
+Or from a clone:
 
 ```
 git clone <this repo> poltergeist && cd poltergeist
 npm install
 npm run poltergeist -- demo
 ```
-
-Once the package is on npm, this is `npx poltergeist demo`.
 
 The demo runs on the bundled `haunted-demo` (six real flake patterns plus seven stable tests). It scans the suite, possesses the most haunted test, replays a recorded exorcism with `exorcise --dry-run`, and writes `report/index.html`. It takes about a minute (63 s on the build machine). Open the report in a browser.
 
@@ -110,10 +116,10 @@ npx poltergeist init                 # copies the exorcist agent and the weakeni
 A typical session on your own repo:
 
 ```
-npx poltergeist scan --root . --runs 30
-npx poltergeist possess --root . --from-scan
-npx poltergeist exorcise .poltergeist/possessions/<slug>
-npx poltergeist report
+npx -y github:let-the-dreamers-rise/poltergeist scan --root . --runs 30
+npx -y github:let-the-dreamers-rise/poltergeist possess --root . --from-scan
+npx -y github:let-the-dreamers-rise/poltergeist exorcise .poltergeist/possessions/<slug>
+npx -y github:let-the-dreamers-rise/poltergeist report
 ```
 
 ### Real output: `scan` (30 runs, `docs/runs/scan.txt`)
@@ -161,7 +167,7 @@ failure          expected 24 to be less than 24
 ### Real output: `exorcise`, with a live Kiro call (`docs/runs/exorcise-time-of-day.txt`)
 
 ```
-  worktree C:\Users\...\Temp\poltergeist-wt-4NV67F\tree on branch exorcist/time-of-day--offers-a-valid-next-slot (base 43ab73a)
+  worktree <tmp>/poltergeist-wt-4NV67F/tree on branch exorcist/time-of-day--offers-a-valid-next-slot (base 43ab73a)
   E-1 pass: seed fails 30 of 30 runs before the fix (needs 29)
   revision 1/4: asking the exorcist agent
   E-1 pass: seed fails 30 of 30 runs before the fix (needs 29)
@@ -265,7 +271,7 @@ power/
     hooks/                    weakening-fence.json, report-regen.json
 ```
 
-Install it with `kiro-cli powers install ./power`. Remove it with `kiro-cli powers uninstall poltergeist`. Kiro does not register agents from an installed Power, so run `npx poltergeist init` to copy the exorcist agent into `./.kiro/agents`.
+Install it with `kiro-cli powers install ./power`. Remove it with `kiro-cli powers uninstall poltergeist`. Kiro does not register agents from an installed Power, so run `npx -y github:let-the-dreamers-rise/poltergeist init` to copy the exorcist agent into `./.kiro/agents`.
 
 How Kiro was used to build POLTERGEIST is in [KIRO.md](KIRO.md).
 
