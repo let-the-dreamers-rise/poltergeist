@@ -1,0 +1,31 @@
+diff --git a/tests/order-dependence.test.ts b/tests/order-dependence.test.ts
+index 61d0b3e..c4a92f1 100644
+--- a/tests/order-dependence.test.ts
++++ b/tests/order-dependence.test.ts
+@@ -1,5 +1,9 @@
+-import { describe, expect, it } from "vitest";
++import { beforeEach, describe, expect, it } from "vitest";
+ import { loadCatalog, priceOf } from "../src/catalog.js";
+ 
+ describe("catalog", () => {
++  beforeEach(() => {
++    loadCatalog();
++  });
++
+   it("loads the catalog", () => {
+diff --git a/tests/order-dependence.possessed.test.ts b/tests/order-dependence.possessed.test.ts
+new file mode 100644
+index 0000000..a7d3e05
+--- /dev/null
++++ b/tests/order-dependence.possessed.test.ts
+@@ -0,0 +1,10 @@
++import { beforeEach, expect, it } from "vitest";
++import { loadCatalog, priceOf } from "../src/catalog.js";
++
++// Possession seed: test order shuffled with seed 0 ran "prices a vip seat" before the catalog was loaded.
++// This file holds that one test, so it always runs first.
++beforeEach(() => loadCatalog());
++
++it("prices a vip seat when it runs first", () => {
++  expect(priceOf("vip")).toBe(120);
++});

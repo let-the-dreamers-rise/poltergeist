@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "possession": "order-dependence--catalog-prices-a-vip-seat",
+  "branch": "exorcist/order-dependence--catalog-prices-a-vip-seat",
+  "revisions": 2,
+  "checks": [
+    {
+      "id": "E-1",
+      "pass": true,
+      "evidence": "seed fails 30 of 30 runs before the fix (needs 29)",
+      "failures": 30,
+      "runs": 30
+    },
+    {
+      "id": "E-2",
+      "pass": true,
+      "evidence": "seed fails 0 of 30 runs after the fix (needs 0)",
+      "failures": 0,
+      "runs": 30
+    },
+    {
+      "id": "E-3",
+      "pass": true,
+      "evidence": "500 chaos vectors: 0 failed (sample seed 902117); full suite: 14 tests, 0 failed, 5 other known ghosts ignored"
+    },
+    {
+      "id": "E-4",
+      "pass": true,
+      "evidence": "no assertion removed or loosened, no skip, retry or longer timeout in 2 changed files"
+    },
+    {
+      "id": "E-5",
+      "pass": true,
+      "evidence": "changed tests/order-dependence.test.ts, tests/order-dependence.possessed.test.ts; all inside the autopsy scope"
+    },
+    {
+      "id": "E-6",
+      "pass": true,
+      "evidence": "tests/order-dependence.possessed.test.ts pins no seed values and runs in 4 ms"
+    }
+  ],
+  "before": {
+    "failures": 30,
+    "runs": 30
+  },
+  "after": {
+    "failures": 0,
+    "runs": 30
+  },
+  "durationMs": 786900,
+  "patch": "exorcism.patch",
+  "createdAt": "2026-07-14T09:41:00.000Z"
+}

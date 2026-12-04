@@ -1,0 +1,29 @@
+diff --git a/src/slots.ts b/src/slots.ts
+index 8d2e6f0..1b7c3a9 100644
+--- a/src/slots.ts
++++ b/src/slots.ts
+@@ -1,5 +1,5 @@
+ // Label for the next bookable hour, e.g. "14:00".
+ export function nextSlot(now: Date = new Date()): string {
+-  const hour = now.getHours() + 1;
++  const hour = (now.getHours() + 1) % 24;
+   return `${String(hour).padStart(2, "0")}:00`;
+ }
+\ No newline at end of file
+diff --git a/tests/time-of-day.possessed.test.ts b/tests/time-of-day.possessed.test.ts
+new file mode 100644
+index 0000000..e41b9c2
+--- /dev/null
++++ b/tests/time-of-day.possessed.test.ts
+@@ -0,0 +1,11 @@
++import { afterEach, expect, it, vi } from "vitest";
++import { nextSlot } from "../src/slots.js";
++
++afterEach(() => vi.useRealTimers());
++
++// Possession seed: the clock shifted so the run starts at 23:00. The old label was "24:00".
++it("wraps to 00:00 in the 23:00 hour", () => {
++  vi.useFakeTimers();
++  vi.setSystemTime(new Date(2025, 0, 15, 23, 30));
++  expect(nextSlot()).toBe("00:00");
++});

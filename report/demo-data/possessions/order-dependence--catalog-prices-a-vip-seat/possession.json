@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "target": {
+    "root": "haunted-demo",
+    "file": "tests/order-dependence.test.ts",
+    "name": "prices a vip seat",
+    "fullName": "catalog prices a vip seat"
+  },
+  "vector": {
+    "seed": 0,
+    "randomSeed": 0,
+    "shuffleOrder": true
+  },
+  "createdAt": 1796382030882,
+  "failure": {
+    "kind": "error",
+    "message": "catalog not loaded",
+    "frames": [
+      {
+        "file": "src/catalog.ts",
+        "line": 9,
+        "column": 22
+      },
+      {
+        "file": "tests/order-dependence.test.ts",
+        "line": 12,
+        "column": 12
+      }
+    ]
+  },
+  "reproduction": {
+    "failures": 30,
+    "runs": 30,
+    "meetsE1": true
+  },
+  "search": {
+    "fastCheckSeed": 1,
+    "probes": 9,
+    "shrinkSteps": 4
+  },
+  "replay": "npx poltergeist replay report/demo-data/possessions/order-dependence--catalog-prices-a-vip-seat/possession.json"
+}

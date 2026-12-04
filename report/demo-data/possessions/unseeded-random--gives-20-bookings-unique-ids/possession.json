@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "target": {
+    "root": "haunted-demo",
+    "file": "tests/unseeded-random.test.ts",
+    "name": "gives 20 bookings unique ids",
+    "fullName": "gives 20 bookings unique ids"
+  },
+  "vector": {
+    "seed": 0,
+    "randomSeed": 65580
+  },
+  "createdAt": 1796382558879,
+  "failure": {
+    "kind": "assertion",
+    "message": "expected 19 to be 20 // Object.is equality",
+    "actual": "19",
+    "expected": "20",
+    "frames": [
+      {
+        "file": "tests/unseeded-random.test.ts",
+        "line": 6,
+        "column": 20
+      }
+    ]
+  },
+  "reproduction": {
+    "failures": 30,
+    "runs": 30,
+    "meetsE1": true
+  },
+  "search": {
+    "fastCheckSeed": 2,
+    "probes": 26,
+    "shrinkSteps": 5
+  },
+  "replay": "npx poltergeist replay report/demo-data/possessions/unseeded-random--gives-20-bookings-unique-ids/possession.json"
+}

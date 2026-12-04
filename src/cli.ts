@@ -1,6 +1,7 @@
 #!/usr/bin/env -S npx tsx
 import { exorciseCommand, EXORCISE_USAGE, verifyCommand, VERIFY_USAGE } from "./exorcist/command.js";
 import { possessCommand, POSSESS_USAGE, replayPossessionCommand, REPLAY_USAGE } from "./possess/command.js";
+import { reportCommand, REPORT_USAGE } from "./report/command.js";
 import { scanCommand, SCAN_USAGE } from "./scan/command.js";
 
 type Command = (argv: string[]) => Promise<number>;
@@ -11,6 +12,7 @@ const commands: Record<string, { run: Command; usage: string }> = {
   replay: { run: replayPossessionCommand, usage: REPLAY_USAGE },
   verify: { run: verifyCommand, usage: VERIFY_USAGE },
   exorcise: { run: exorciseCommand, usage: EXORCISE_USAGE },
+  report: { run: reportCommand, usage: REPORT_USAGE },
 };
 
 async function main(argv: string[]): Promise<number> {

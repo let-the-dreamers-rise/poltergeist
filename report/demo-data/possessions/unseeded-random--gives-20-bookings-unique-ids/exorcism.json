@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "possession": "unseeded-random--gives-20-bookings-unique-ids",
+  "branch": "exorcist/unseeded-random--gives-20-bookings-unique-ids",
+  "revisions": 1,
+  "checks": [
+    {
+      "id": "E-1",
+      "pass": true,
+      "evidence": "seed fails 30 of 30 runs before the fix (needs 29)",
+      "failures": 30,
+      "runs": 30
+    },
+    {
+      "id": "E-2",
+      "pass": true,
+      "evidence": "seed fails 0 of 30 runs after the fix (needs 0)",
+      "failures": 0,
+      "runs": 30
+    },
+    {
+      "id": "E-3",
+      "pass": true,
+      "evidence": "500 chaos vectors: 0 failed (sample seed 1830412); full suite: 14 tests, 0 failed, 5 other known ghosts ignored"
+    },
+    {
+      "id": "E-4",
+      "pass": true,
+      "evidence": "no assertion removed or loosened, no skip, retry or longer timeout in 2 changed files"
+    },
+    {
+      "id": "E-5",
+      "pass": true,
+      "evidence": "changed src/ids.ts, tests/unseeded-random.possessed.test.ts; all inside the autopsy scope"
+    },
+    {
+      "id": "E-6",
+      "pass": true,
+      "evidence": "tests/unseeded-random.possessed.test.ts pins random seed 65580 and runs in 6 ms"
+    }
+  ],
+  "before": {
+    "failures": 30,
+    "runs": 30
+  },
+  "after": {
+    "failures": 0,
+    "runs": 30
+  },
+  "durationMs": 412300,
+  "patch": "exorcism.patch",
+  "createdAt": "2026-07-14T09:41:00.000Z"
+}

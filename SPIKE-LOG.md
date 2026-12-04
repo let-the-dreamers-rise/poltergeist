@@ -14,3 +14,5 @@
 | task4 | GATE GREEN | | | | npm test + tsc pass |
 | task5 | main call | v3 | 3217s | 21.67 | exit 0 |
 | task5 | GATE GREEN | | | | npm test + tsc pass |
+| task6 | main call | v3 | 3646s | 40.88 | exit 0 |
+| task6 | GATE GREEN | | | | npm test + tsc pass |

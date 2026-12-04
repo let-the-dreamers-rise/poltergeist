@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "target": {
+    "root": "haunted-demo",
+    "file": "tests/network-latency.test.ts",
+    "name": "reads seat availability",
+    "fullName": "reads seat availability"
+  },
+  "vector": {
+    "seed": 0,
+    "randomSeed": 29368
+  },
+  "createdAt": 1796382335073,
+  "failure": {
+    "kind": "error",
+    "message": "promise rejected \"Error: timeout\" instead of resolving",
+    "frames": [
+      {
+        "file": "tests/network-latency.test.ts",
+        "line": 10,
+        "column": 55
+      }
+    ]
+  },
+  "reproduction": {
+    "failures": 30,
+    "runs": 30,
+    "meetsE1": true
+  },
+  "search": {
+    "fastCheckSeed": 3,
+    "probes": 24,
+    "shrinkSteps": 3
+  },
+  "replay": "npx poltergeist replay report/demo-data/possessions/network-latency--reads-seat-availability/possession.json"
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "target": {
+    "root": "haunted-demo",
+    "file": "tests/shared-state-leak.test.ts",
+    "name": "starts empty",
+    "fullName": "shared cart starts empty"
+  },
+  "vector": {
+    "seed": 0,
+    "randomSeed": 0
+  },
+  "createdAt": 1796382118889,
+  "failure": {
+    "kind": "assertion",
+    "message": "expected 2 to be +0 // Object.is equality",
+    "actual": "2",
+    "expected": "+0",
+    "frames": [
+      {
+        "file": "tests/shared-state-leak.test.ts",
+        "line": 12,
+        "column": 32
+      }
+    ]
+  },
+  "reproduction": {
+    "failures": 30,
+    "runs": 30,
+    "meetsE1": true
+  },
+  "search": {
+    "fastCheckSeed": 1,
+    "probes": 10,
+    "shrinkSteps": 5
+  },
+  "replay": "npx poltergeist replay report/demo-data/possessions/shared-state-leak--shared-cart-starts-empty/possession.json"
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "target": {
+    "root": "haunted-demo",
+    "file": "tests/timer-race.test.ts",
+    "name": "captures payment before sending the receipt",
+    "fullName": "captures payment before sending the receipt"
+  },
+  "vector": {
+    "seed": 0,
+    "randomSeed": 0,
+    "timerJitterMs": 27
+  },
+  "createdAt": 1796382492221,
+  "failure": {
+    "kind": "assertion",
+    "message": "expected [ 'receipt-sent', 'payment-captured' ] to deeply equal [ 'payment-captured', 'receipt-sent' ]",
+    "actual": "[ 'receipt-sent', 'payment-captured' ]",
+    "expected": "[ 'payment-captured', 'receipt-sent' ]",
+    "frames": [
+      {
+        "file": "tests/timer-race.test.ts",
+        "line": 6,
+        "column": 18
+      }
+    ]
+  },
+  "reproduction": {
+    "failures": 30,
+    "runs": 30,
+    "meetsE1": true
+  },
+  "search": {
+    "fastCheckSeed": 1,
+    "probes": 6,
+    "shrinkSteps": 2
+  },
+  "replay": "npx poltergeist replay report/demo-data/possessions/timer-race--captures-payment-before-sending-the-receipt/possession.json"
+}

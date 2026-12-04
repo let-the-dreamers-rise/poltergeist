@@ -1,7 +1,7 @@
 import { C, fg, type Style } from "../scan/render.js";
 import type { CheckResult, VerifyReport } from "./types.js";
 
-const RULES: Record<CheckResult["id"], string> = {
+export const RULES: Record<CheckResult["id"], string> = {
   "E-1": "seed reproduces before the fix",
   "E-2": "seed passes after the fix",
   "E-3": "500 chaos seeds + full suite",

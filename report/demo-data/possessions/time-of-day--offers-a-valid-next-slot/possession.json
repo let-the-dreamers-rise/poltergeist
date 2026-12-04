@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "target": {
+    "root": "haunted-demo",
+    "file": "tests/time-of-day.test.ts",
+    "name": "offers a valid next slot",
+    "fullName": "offers a valid next slot"
+  },
+  "vector": {
+    "seed": 0,
+    "randomSeed": 0,
+    "clockOffsetMs": 23203754
+  },
+  "createdAt": 1796382196246,
+  "failure": {
+    "kind": "assertion",
+    "message": "expected 24 to be less than 24",
+    "actual": "24",
+    "expected": "less than 24",
+    "frames": [
+      {
+        "file": "tests/time-of-day.test.ts",
+        "line": 6,
+        "column": 16
+      }
+    ]
+  },
+  "reproduction": {
+    "failures": 30,
+    "runs": 30,
+    "meetsE1": true
+  },
+  "search": {
+    "fastCheckSeed": 1,
+    "probes": 7,
+    "shrinkSteps": 5
+  },
+  "replay": "npx poltergeist replay report/demo-data/possessions/time-of-day--offers-a-valid-next-slot/possession.json"
+}
